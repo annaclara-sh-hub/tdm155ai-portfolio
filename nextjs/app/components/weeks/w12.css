@@ -1,0 +1,131 @@
+/* CD 12 · THE HUMAN TEST. An interrogation room: dark walls, one hanging light, a one-way mirror, typewritten
+   case files on cream paper, a burgundy stamp and a cold cyan screen glow. */
+.w12 { font-family: var(--f-serif); --w12-room: #100c0d; --w12-wall: #1b1617; }
+.w12-page { overflow: hidden; }
+.w12-kicker { font: 400 13px/1.5 var(--f-typewriter); letter-spacing: .08em; text-transform: uppercase; color: var(--glow); margin: 0 0 16px; }
+.w12-h2 { font: 400 clamp(26px, 3.6vw, 44px)/1.15 var(--f-typewriter); margin: 0 0 22px; color: var(--ink); letter-spacing: -.01em; }
+.w12-h2-light { color: var(--paper); }
+.w12-h2-small { font-size: clamp(20px, 2.4vw, 28px); margin-top: 54px; }
+.w12-h3 { font: 400 15px/1.4 var(--f-typewriter); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin: 30px 0 10px; }
+.w12-typed { font: 400 clamp(15px, 1.35vw, 17px)/1.75 var(--f-typewriter); }
+.w12-typed strong { color: var(--accent); font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.w12-liner { display: inline-block; margin-top: 22px; font: 400 15px/1.4 var(--f-typewriter); color: var(--accent) !important; text-decoration: underline; }
+
+/* ---------------------------------------------------------------- the room, the light */
+.w12-room { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 120px clamp(16px, 6vw, 90px) 120px; background: radial-gradient(ellipse 60% 70% at 50% 35%, #2a2222 0, var(--w12-room) 70%); color: var(--paper); text-align: center; isolation: isolate; }
+.w12-lamp { position: absolute; top: 0; left: 50%; width: 0; height: 100%; z-index: -1; transform-origin: 50% 0; }
+.w12-cord { position: absolute; left: -1px; top: 0; width: 2px; height: 16vh; background: #3b3333; }
+.w12-shade { position: absolute; left: -46px; top: 16vh; width: 92px; height: 40px; background: linear-gradient(180deg, #2c2626, #0b0909); clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%); }
+.w12-shade::after { content: ""; position: absolute; left: 32px; bottom: -8px; width: 28px; height: 14px; border-radius: 50%; background: #fff6dc; box-shadow: 0 0 30px 12px #ffe9b088; }
+.w12-cone { position: absolute; left: -46vw; top: calc(16vh + 40px); width: 92vw; height: 84vh; background: radial-gradient(ellipse 50% 100% at 50% 0, #fff3d433 0, #fff3d411 55%, transparent 80%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); pointer-events: none; }
+.w12-hero-text { position: relative; margin-top: 12vh; max-width: 760px; }
+.w12-title { margin: 0; font: 400 clamp(46px, 9vw, 120px)/1 var(--f-typewriter); letter-spacing: -.02em; color: #fff7e8; text-shadow: 0 0 40px #ffe9b033; }
+.w12-headline { margin: 22px 0 0; font: 400 clamp(16px, 1.8vw, 22px)/1.4 var(--f-typewriter); color: var(--glow); }
+.w12-lede { margin: 18px auto 0; max-width: 620px; font: 400 clamp(16px, 1.5vw, 19px)/1.6 var(--f-serif); opacity: .85; }
+.w12-table { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(180deg, #2b211d, #140f0d); border-top: 1px solid #ffffff14; z-index: -1; }
+@media (prefers-reduced-motion: no-preference) {
+  .w12-lamp { animation: w12-swing 7s ease-in-out infinite alternate; }
+  .w12-shade::after { animation: w12-buzz 6s steps(1) infinite; }
+  .w12-caret { animation: w12-blink 1s steps(1) infinite; }
+}
+@keyframes w12-swing { from { transform: rotate(1.6deg); } to { transform: rotate(-1.6deg); } }
+@keyframes w12-buzz { 0%, 100% { opacity: 1; } 41% { opacity: .5; } 42% { opacity: 1; } 44% { opacity: .7; } 45% { opacity: 1; } }
+@keyframes w12-blink { 50% { opacity: 0; } }
+
+/* ---------------------------------------------------------------- case file */
+.w12-file { padding: 90px clamp(16px, 6vw, 90px); background: var(--bg); }
+.w12-folder { position: relative; max-width: 880px; margin: 0 auto; padding: clamp(26px, 5vw, 56px); background: var(--paper); border: 1px solid #140f1022; box-shadow: 0 2px 0 #e6dccb, 0 4px 0 #f6f0e6, 0 6px 0 #e3d8c6, 0 30px 60px #140f1018; }
+.w12-tab { position: absolute; top: -30px; left: 30px; margin: 0; padding: 7px 16px; background: #e9dcc6; font: 400 13px/1.3 var(--f-typewriter); letter-spacing: .06em; text-transform: uppercase; border-radius: 6px 6px 0 0; }
+.w12-meta { display: flex; flex-wrap: wrap; gap: 10px 34px; margin: 0 0 30px; padding: 0 0 18px; border-bottom: 1px dashed #140f1044; font: 400 14px/1.4 var(--f-typewriter); }
+.w12-meta dt { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; opacity: .6; }
+.w12-meta dd { margin: 4px 0 0; }
+.w12-status { display: inline-block; padding: 2px 10px; color: var(--accent); border: 2px solid var(--accent); text-transform: uppercase; letter-spacing: .1em; transform: rotate(-2deg); }
+
+/* ---------------------------------------------------------------- one-way mirror */
+.w12-mirror-room { padding: 90px clamp(16px, 6vw, 90px); background: var(--w12-wall); color: var(--paper); }
+.w12-mirror-copy { max-width: 760px; font: 400 clamp(15px, 1.4vw, 18px)/1.7 var(--f-typewriter); opacity: .9; margin-bottom: 34px; }
+.w12-mirror-copy strong { color: var(--glow); font-weight: 400; }
+.w12-mirror { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 14px solid #2d2627; box-shadow: inset 0 0 0 1px #000, 0 30px 60px #0008; }
+@media (max-width: 760px) { .w12-mirror { grid-template-columns: 1fr; } }
+.w12-pane { position: relative; margin: 0; padding: 18px; display: grid; gap: 12px; background: #0c0a0b; }
+.w12-pane-glass { background: linear-gradient(115deg, #ffffff10 0 18%, transparent 18% 40%, #ffffff0a 40% 46%, transparent 46%), #0d1416; border-left: 3px solid #000; }
+@media (max-width: 760px) { .w12-pane-glass { border-left: 0; border-top: 3px solid #000; } }
+.w12-pane figcaption { font: 400 12px/1.4 var(--f-typewriter); text-transform: uppercase; letter-spacing: .12em; color: var(--accent2); }
+.w12-slot { --ph-ink: var(--paper); --ph-bg: var(--w12-room); min-height: 220px; aspect-ratio: 16 / 10; width: 100%; }
+
+/* ---------------------------------------------------------------- log */
+.w12-log { padding: 90px clamp(16px, 6vw, 90px); background: var(--bg); }
+.w12-entries { list-style: none; margin: 0 auto; padding: 0; max-width: 880px; display: grid; gap: 26px; counter-reset: w12; }
+.w12-entry { position: relative; padding: 26px clamp(18px, 3vw, 34px) 22px; background: var(--paper); border-left: 4px solid var(--accent); box-shadow: 0 10px 30px #140f1010; }
+.w12-stamp { display: inline-block; margin-bottom: 12px; padding: 3px 10px; font: 400 12px/1.4 var(--f-typewriter); color: var(--accent); border: 2px solid var(--accent); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-1.5deg); }
+.w12-entry ol, .w12-entry ul { padding-left: 1.3em; }
+
+/* ---------------------------------------------------------------- interrogation table: the fictional demo */
+.w12-interview { position: relative; padding: 110px clamp(16px, 6vw, 90px) 100px; background: var(--w12-room); color: var(--paper); isolation: isolate; text-align: center; }
+.w12-int-light { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 40% 60% at 50% 0, #fff3d42a, transparent 70%); }
+.w12-test { max-width: 720px; margin: 0 auto; text-align: left; }
+.w12-test-flag { display: inline-block; margin: 0 0 14px; padding: 6px 12px; font: 700 11px/1 var(--f-mono); letter-spacing: .24em; background: var(--accent2); color: #001417; }
+.w12-test-paper { position: relative; padding: clamp(22px, 4vw, 40px); min-height: 280px; background: #f5efe2; color: #1a1414; box-shadow: 0 30px 60px #000a; font: 400 clamp(15px, 1.5vw, 18px)/1.7 var(--f-typewriter); }
+.w12-test-paper::before { content: "FICTIONAL DEMO"; position: absolute; right: 18px; top: 16px; font: 700 10px/1 var(--f-mono); letter-spacing: .2em; color: var(--accent); border: 1.5px solid var(--accent); padding: 4px 6px; transform: rotate(3deg); }
+.w12-test-head { margin: 0 0 22px; font: 400 clamp(22px, 3vw, 32px)/1.2 var(--f-typewriter); letter-spacing: .04em; }
+.w12-test-start p { margin: 0 0 18px; }
+.w12-key { font: 400 15px/1 var(--f-typewriter); padding: 12px 18px; border: 2px solid #1a1414; border-radius: 4px; background: #1a1414; color: #f5efe2; cursor: pointer; letter-spacing: .06em; box-shadow: 0 3px 0 #000; }
+.w12-key:disabled { opacity: .4; cursor: not-allowed; }
+.w12-key:focus-visible, .w12-test-input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.w12-test-log { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 14px; }
+.w12-test-q { margin: 0; }
+.w12-test-a { margin: 2px 0 0 1.4em; color: var(--accent); }
+.w12-test-m { margin: 2px 0 0 1.4em; font: 400 11px/1.4 var(--f-mono); opacity: .6; letter-spacing: .06em; }
+.w12-test-current { min-height: 3.4em; }
+.w12-test-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.w12-test-input { flex: 1 1 220px; min-width: 0; padding: 10px 4px; font: 400 17px/1.4 var(--f-typewriter); color: #1a1414; background: transparent; border: 0; border-bottom: 2px solid #1a1414; }
+.w12-test-verdict { margin-top: 20px; padding-top: 20px; border-top: 1px dashed #1a141455; text-align: center; }
+.w12-verdict-word { margin: 0; font: 400 clamp(36px, 7vw, 72px)/1 var(--f-typewriter); letter-spacing: .06em; }
+.w12-verdict-word[data-v="NOT HUMAN"] { color: var(--accent); }
+.w12-test-note { margin: 12px 0 18px; font: 400 13px/1.5 var(--f-mono); opacity: .75; }
+.w12-test-fine { margin: 18px 0 0; font: 400 12px/1.6 var(--f-mono); opacity: .75; }
+
+/* ---------------------------------------------------------------- the wall: ideas and open questions */
+.w12-board { padding: 90px clamp(16px, 6vw, 90px); background: #e9e1d4; }
+.w12-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+.w12-card { position: relative; padding: 26px 22px 20px; background: var(--paper); box-shadow: 0 8px 20px #140f1018; font: 400 15px/1.65 var(--f-typewriter); }
+.w12-card::before { content: ""; position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--accent); box-shadow: 0 2px 3px #0005; }
+.w12-card:nth-child(odd) { transform: rotate(-.8deg); }
+.w12-card:nth-child(even) { transform: rotate(.7deg); }
+.w12-card h3 { margin: 0 0 10px; font: 400 18px/1.3 var(--f-typewriter); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.w12-card .md p { margin: 0; }
+.w12-card-q { background: #fffdf3; border-top: 4px solid var(--accent2); }
+.w12-card-q::before { background: #1a1414; }
+
+/* ---------------------------------------------------------------- charge sheet */
+.w12-charge { padding: 90px clamp(16px, 6vw, 90px); background: var(--bg); }
+.w12-sheet { max-width: 860px; margin: 0 auto; padding: clamp(24px, 4vw, 48px); background: var(--paper); border: 1px solid #140f1022; background-image: repeating-linear-gradient(180deg, transparent 0 29px, #00e0ff18 29px 30px); }
+
+/* ---------------------------------------------------------------- the archive on the table */
+.w12-map { padding: 100px clamp(16px, 6vw, 90px) 80px; background: radial-gradient(ellipse 70% 50% at 50% 0, #fff3d4 0, transparent 70%), #d9cbb8; }
+.w12-map-sub { max-width: 640px; margin: -8px 0 36px; font: 400 16px/1.6 var(--f-typewriter); }
+.w12-cds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 170px), 1fr)); gap: 26px 18px; }
+.w12-cd { position: relative; display: grid; align-content: start; gap: 8px; }
+.w12-cd-link { display: grid; gap: 6px; text-decoration: none; color: var(--ink) !important; }
+.w12-cd-cover { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; box-shadow: 0 10px 22px #140f1033; transition: transform .25s; }
+.w12-cd-link:hover .w12-cd-cover, .w12-cd-link:focus-visible .w12-cd-cover { transform: translateY(-4px) rotate(-1deg); }
+.w12-cd-n { font: 600 10px/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.w12-cd-album { font: 400 16px/1.25 var(--f-typewriter); }
+.w12-cd[data-thread] .w12-cd-cover { outline: 3px solid var(--accent); outline-offset: 4px; }
+.w12-cd[data-thread]::before { content: ""; position: absolute; top: -12px; left: 50%; width: 3px; height: 14px; background: var(--accent); }
+.w12-cd[data-current] .w12-cd-cover { outline: 3px dashed var(--ink); outline-offset: 4px; }
+.w12-thread { margin: 0; padding: 8px 10px; background: var(--paper); border-left: 3px solid var(--accent); font: 400 13px/1.5 var(--f-typewriter); }
+.w12-thread .md p { margin: 0; }
+.w12-repo { margin-top: 36px; font: 400 14px/1.6 var(--f-typewriter); }
+.w12-exit { margin-top: 44px; display: flex; justify-content: center; }
+.w12-return { font: 400 clamp(16px, 2vw, 20px)/1 var(--f-typewriter); padding: 18px 28px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; letter-spacing: .08em; text-transform: uppercase; box-shadow: 6px 6px 0 var(--accent); }
+.w12-return:hover { background: var(--accent); }
+.w12-return:focus-visible { outline: 3px solid var(--accent2); outline-offset: 4px; }
+
+.w12-taught { margin-left: clamp(16px, 6vw, 90px); margin-right: clamp(16px, 6vw, 90px); margin-bottom: 40px; }
+@media (min-width: 1040px) { .w12-taught { margin-left: auto; margin-right: auto; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .w12-card:nth-child(odd), .w12-card:nth-child(even) { transform: none; }
+  .w12-cd-cover { transition: none; }
+}
