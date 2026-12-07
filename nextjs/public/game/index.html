@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thayer 3 Faces</title>
+<style>
+:root {
+  --paper: #121412; --ink: #ecece6; --muted: #a0a49a; --line: #2c2f2b; --accent: #86b7ef; --accent-ink: #0d1a2a;
+  --wash: #1a1c19; --hover: #20231f; --good: #7fd39b; --bad: #ff8b84;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Inter Variable", Inter, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.eyebrow { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin: 0 0 6px; }
+h1 { margin: 0; font-size: clamp(28px, 6vw, 40px); letter-spacing: -.035em; font-weight: 800; }
+header a { color: var(--muted); font-size: 14px; text-decoration: none; }
+header a:hover { color: var(--ink); }
+.modes { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+.modes button { background: var(--wash); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+.modes button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 650; }
+.stats { display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.stats b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.bar { height: 6px; background: var(--wash); border-radius: 3px; overflow: hidden; margin-bottom: 24px; }
+.bar span { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.card { background: var(--wash); border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-align: center; }
+.face { width: min(240px, 60vw); aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; margin: 0 auto 18px; background: var(--hover); }
+.prompt { font-size: 15px; color: var(--muted); margin: 0 0 14px; }
+.bigname { font-size: clamp(32px, 8vw, 48px); font-weight: 800; letter-spacing: -.03em; margin: 8px 0 20px; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choices button { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 10px; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; }
+.choices button:hover:not(:disabled) { background: var(--hover); }
+.choices kbd { font: 11px ui-monospace, Menlo, monospace; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+.choices.faces button { padding: 8px; flex-direction: column; }
+.choices.faces img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+.choices button.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 18%, var(--paper)); }
+.choices button.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 18%, var(--paper)); }
+.typed { display: flex; gap: 8px; max-width: 380px; margin: 0 auto; }
+.typed input { flex: 1; min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 18px; }
+.primary { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 12px 18px; font-weight: 700; }
+.feedback { min-height: 28px; margin: 16px 0 0; font-weight: 650; }
+.feedback.good { color: var(--good); }
+.feedback.bad { color: var(--bad); }
+.next { margin-top: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+.grid figure { margin: 0; background: var(--wash); border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+.grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; }
+.grid figcaption { text-align: center; font-weight: 650; padding: 8px 0 2px; }
+.grid button { width: 100%; background: none; border: 0; padding: 0; }
+.grid .hidden figcaption { color: transparent; text-shadow: 0 0 10px var(--muted); }
+.studybar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; color: var(--muted); font-size: 14px; }
+.ghost { background: var(--wash); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+.done h2 { margin: 0 0 8px; font-size: 28px; letter-spacing: -.02em; }
+.done ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0; }
+.done li { display: flex; align-items: center; gap: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 4px; }
+.done li img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.note { color: var(--muted); font-size: 13px; margin-top: 24px; }
+@media (max-width: 420px) { .choices button { font-size: 15px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">TDM 155AI · Week 2</p>
+      <h1>Thayer 3 Faces</h1>
+    </div>
+    <a href="/week-2/name-face-game">← About this game</a>
+  </header>
+
+  <nav class="modes" aria-label="Game mode">
+    <button data-mode="name" aria-pressed="true">Pick the name</button>
+    <button data-mode="face" aria-pressed="false">Pick the face</button>
+    <button data-mode="type" aria-pressed="false">Type the name</button>
+    <button data-mode="study" aria-pressed="false">Study</button>
+  </nav>
+
+  <div id="play">
+    <div class="stats" aria-live="polite">
+      <span>Learned <b id="learned">0</b>/<b id="total">0</b></span>
+      <span>Streak <b id="streak">0</b></span>
+      <span>Accuracy <b id="acc">–</b></span>
+      <span>Best streak <b id="best">0</b></span>
+    </div>
+    <div class="bar"><span id="progress" style="width:0%"></span></div>
+    <section class="card" id="card" aria-live="polite"></section>
+  </div>
+
+  <section id="study" hidden>
+    <div class="studybar">
+      <span>Everyone on the floor. Tap a card to hide or show its name.</span>
+      <button class="ghost" id="toggleAll">Hide all names</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <p class="note">Names are the ones people go by on the Thayer 3 roster. Matayo has no roster photo, so he appears only as a wrong answer in "Pick the name" and is left out of the other modes.</p>
+</div>
+
+<script>
+// One entry per person with a roster photo. Matayo has no photo, so he is a name-only distractor.
+const PEOPLE = ["Miles","Arya","Philip","Corvus","Matthew","Luke","Jay","Djenabou","Sam","Konstantinos","Aleyse","Natalie",
+  "Max","Ambriel","Fatme","Thomas","Heidi","Lucas","John","Joss","Keelin","Michelle","Alejandro","Carter","Jake","Abby",
+  "Reya","Rigby","Nigel","Arianna","Angela","Melissa","Annie"].map(name => ({ name, img: `faces/${name.toLowerCase()}.jpg` }));
+const EXTRA_NAMES = ["Matayo"];
+
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("thayer3:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("thayer3:" + k, JSON.stringify(v)); } catch {} },
+};
+
+let mode = "name", queue = [], learned = new Set(), missedOnce = new Set(), current = null, answered = false;
+let streak = 0, right = 0, tries = 0, best = store.get("best", 0);
+
+// Everyone is in the queue once. A miss puts that person back three turns later, so they come round again soon;
+// a first-time correct answer counts them as learned. The round ends when the queue is empty.
+function newRound() {
+  queue = shuffle(PEOPLE); learned = new Set(); missedOnce = new Set();
+  streak = 0; right = 0; tries = 0;
+  next();
+}
+
+function updateStats() {
+  $("learned").textContent = learned.size;
+  $("total").textContent = PEOPLE.length;
+  $("streak").textContent = streak;
+  $("best").textContent = best;
+  $("acc").textContent = tries ? Math.round(100 * right / tries) + "%" : "–";
+  $("progress").style.width = (100 * learned.size / PEOPLE.length) + "%";
+}
+
+function record(ok) {
+  tries++; answered = true;
+  if (ok) {
+    right++; streak++; learned.add(current.name);
+    if (streak > best) { best = streak; store.set("best", best); }
+  } else {
+    streak = 0; missedOnce.add(current.name);
+    queue.splice(Math.min(3, queue.length), 0, current);
+  }
+  updateStats();
+}
+
+function next() {
+  answered = false;
+  updateStats();
+  if (!queue.length) return finish();
+  current = queue.shift();
+  ({ name: askName, face: askFace, type: askType })[mode]();
+}
+
+function distractors(n, pool) { return shuffle(pool.filter(x => x !== current.name)).slice(0, n); }
+
+function feedbackHTML() { return `<p class="feedback" id="fb"></p><div class="next" id="nextWrap"></div>`; }
+
+function showResult(ok, extra = "") {
+  const fb = $("fb");
+  fb.className = "feedback " + (ok ? "good" : "bad");
+  fb.textContent = ok ? `Yes, that's ${current.name}.` : `That's ${current.name}.${extra}`;
+  $("nextWrap").innerHTML = `<button class="primary" id="nextBtn">Next →</button>`;
+  $("nextBtn").onclick = next;
+  $("nextBtn").focus();
+}
+
+function askName() {
+  const names = shuffle([current.name, ...distractors(3, [...PEOPLE.map(p => p.name), ...EXTRA_NAMES])]);
+  $("card").innerHTML = `<img class="face" src="${current.img}" alt="Who is this?">
+    <p class="prompt">Who is this?</p>
+    <div class="choices">${names.map((n, i) => `<button data-v="${n}"><kbd>${i + 1}</kbd>${n}</button>`).join("")}</div>${feedbackHTML()}`;
+  wireChoices();
+}
+
+function askFace() {
+  const opts = shuffle([current, ...shuffle(PEOPLE.filter(p => p !== current)).slice(0, 3)]);
+  $("card").innerHTML = `<p class="prompt">Which one is</p><p class="bigname">${current.name}</p>
+    <div class="choices faces">${opts.map((p, i) => `<button data-v="${p.name}" aria-label="Option ${i + 1}"><img src="${p.img}" alt=""><kbd>${i + 1}</kbd></button>`).join("")}</div>${feedbackHTML()}`;
+  wireChoices(true);
+}
+
+function wireChoices(faces = false) {
+  const buttons = [...document.querySelectorAll(".choices button")];
+  buttons.forEach(b => b.onclick = () => {
+    if (answered) return;
+    const ok = b.dataset.v === current.name;
+    buttons.forEach(x => { x.disabled = true; if (x.dataset.v === current.name) x.classList.add("right"); });
+    if (!ok) b.classList.add("wrong");
+    record(ok);
+    showResult(ok, faces && !ok ? ` You picked ${b.dataset.v}.` : "");
+  });
+}
+
+function askType() {
+  $("card").innerHTML = `<img class="face" src="${current.img}" alt="Who is this?">
+    <p class="prompt">Type their first name</p>
+    <form class="typed" id="typedForm" autocomplete="off"><input id="guess" aria-label="First name" autocapitalize="words" spellcheck="false"><button class="primary">Check</button></form>${feedbackHTML()}`;
+  $("guess").focus();
+  $("typedForm").onsubmit = e => {
+    e.preventDefault();
+    if (answered) return next();
+    const g = $("guess").value.trim();
+    if (!g) return;
+    const ok = norm(g) === norm(current.name);
+    $("guess").disabled = true;
+    record(ok);
+    showResult(ok, ok ? "" : ` You typed "${g}".`);
+  };
+}
+
+function finish() {
+  const missed = PEOPLE.filter(p => missedOnce.has(p.name));
+  $("card").innerHTML = `<div class="done"><h2>You know all ${PEOPLE.length}.</h2>
+    <p class="prompt">${right} of ${tries} answers right (${Math.round(100 * right / Math.max(tries, 1))}%).</p>
+    ${missed.length ? `<p class="prompt">The ones that took more than one go:</p><ul>${missed.map(p => `<li><img src="${p.img}" alt="">${p.name}</li>`).join("")}</ul>` : `<p class="prompt">No misses at all.</p>`}
+    <button class="primary" id="again">Play again</button></div>`;
+  $("again").onclick = newRound;
+  $("again").focus();
+}
+
+// Study grid
+let allHidden = false;
+function buildGrid() {
+  $("grid").innerHTML = PEOPLE.map(p => `<button><figure><img src="${p.img}" alt="${p.name}"><figcaption>${p.name}</figcaption></figure></button>`).join("");
+  [...$("grid").children].forEach(b => b.onclick = () => b.firstElementChild.classList.toggle("hidden"));
+}
+$("toggleAll").onclick = () => {
+  allHidden = !allHidden;
+  document.querySelectorAll("#grid figure").forEach(f => f.classList.toggle("hidden", allHidden));
+  $("toggleAll").textContent = allHidden ? "Show all names" : "Hide all names";
+};
+
+document.querySelectorAll(".modes button").forEach(b => b.onclick = () => {
+  mode = b.dataset.mode;
+  store.set("mode", mode);
+  document.querySelectorAll(".modes button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  const study = mode === "study";
+  $("play").hidden = study; $("study").hidden = !study;
+  if (!study) newRound();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || $("play").hidden) return;
+  const n = Number(e.key);
+  if (n >= 1 && n <= 4 && !answered) document.querySelectorAll(".choices button")[n - 1]?.click();
+  else if (e.key === "Enter" && answered && $("nextBtn")) { e.preventDefault(); next(); }
+});
+
+buildGrid();
+const saved = store.get("mode", "name");
+(document.querySelector(`.modes button[data-mode="${saved}"]`) || document.querySelector(".modes button")).click();
+</script>
+</body>
+</html>
