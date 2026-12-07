@@ -3,7 +3,7 @@ title: Week 9
 eyebrow: Week 9 · Nov 4
 headline: The Boogie Villa
 description: Unit 3 begins with systems of agents. I remixed a reality-show system so four classmates' characters fight over our music video.
-order: [boogie-villa]
+order: [boogie-villa, run-log]
 ---
 
 ## The assignment
