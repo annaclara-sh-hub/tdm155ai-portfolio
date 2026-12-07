@@ -28,3 +28,7 @@ A link is the dependable option, since it opens on both iPhone and Android with 
 ## To build
 
 *To fill in as I build it:* where the alarm sound plays (a laptop page reached by the phone through a tunnel, or the phone itself), how the stop link is kept secret so a bookmark can't cheat, and what the morning looks like after the tap. The class's `nfc-tools` write the link onto the card and can lock it, and `nfc-app` is a starting point for the page the tap lands on.
+
+## What it taught me about media or AI
+
+*To fill in.*

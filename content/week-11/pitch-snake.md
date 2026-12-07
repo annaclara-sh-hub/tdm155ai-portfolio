@@ -36,3 +36,6 @@ The game mechanics (from [the deck](https://en.wikipedia.org/wiki/Game_design#Me
 
 [Open Pitch Snake →](/pitch-snake)
 
+## What it taught me about media or AI
+
+*To fill in.*

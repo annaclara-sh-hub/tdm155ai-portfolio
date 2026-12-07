@@ -19,3 +19,7 @@ We tried an idea for one part of the video: one of us appears on a laptop screen
 It looked really, really bad, so it didn't make the video. I'm keeping it because it shows the process: some ideas only fail once you film them.
 
 *To add:* the test video, and a line on why it didn't work.
+
+## What it taught me about media or AI
+
+*To fill in.*

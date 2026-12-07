@@ -35,3 +35,7 @@ flowchart LR
 *To fill in, one honest line:* what I decided and tested (the workflow, what counts as in sync, the filming), and what Claude wrote (the scripts and the `SKILL.md` text).
 
 The [Video Studio](../week-7/video-studio.md) app that runs these skills behind buttons came later, in week 7.
+
+## What it taught me about media or AI
+
+*To fill in.*

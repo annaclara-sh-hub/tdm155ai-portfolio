@@ -38,3 +38,6 @@ Fourteen photographs from the folder *loyalty investigation paper and correspond
 
 ![Scan 28](/media/week-1/correspondence/scan-28.jpg)
 
+## What it taught me about media or AI
+
+*To fill in.*

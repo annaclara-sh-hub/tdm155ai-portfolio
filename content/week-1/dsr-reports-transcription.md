@@ -2003,3 +2003,6 @@ _Professional Honors:_
 
 [remainder of page blank]
 
+## What it taught me about media or AI
+
+*To fill in.*

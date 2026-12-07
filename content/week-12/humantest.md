@@ -61,3 +61,7 @@ I've started a bank of scenarios, and a research agent is looking at *Severance*
 - **Week 10:** camera tracking with MediaPipe, from the installations app and my musical gloves.
 
 **Repository:** [annaclara-sh-hub/HumanTest](https://github.com/annaclara-sh-hub/HumanTest) (private).
+
+## What it taught me about media or AI
+
+*To fill in.*

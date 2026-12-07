@@ -83,3 +83,7 @@ Offer `open <out-dir>` to show the folder in Finder.
 - Consistently late/early by the same small amount on every take: check the take was filmed at a normal frame rate, or that slow-mo takes were synced with a `--speed` cue (see below).
 - Drifts over a long take: rare on phones. Split it into shorter takes and sync again.
 - `failed`: listen to the take. Was the playback audible? If the take misses the count-in entirely, it still syncs as long as some of the first 12 s of the section is in it; otherwise make a playback track that starts later.
+
+## What it taught me about media or AI
+
+*To fill in.*

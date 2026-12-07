@@ -15,3 +15,7 @@ My Unit 2 project, the *Boogie Wonderland* music video and its context repositor
 ## What I did
 
 I built [The Boogie Villa](boogie-villa.md), a remix of the class's *Divine Villa*. Four TDM 155AI students, played by agents, move into a reality-show villa and have to agree on one music video for *Boogie Wonderland*. One of them is a secret saboteur. I made the saboteur myself. The villa voted me out in round two.
+
+## What it taught me about media or AI
+
+*To fill in.*

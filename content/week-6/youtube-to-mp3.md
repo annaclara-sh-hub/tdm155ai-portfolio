@@ -65,3 +65,7 @@ Then print the path of the file you made (`ls -t ~/Music/lipsync | head -3`) and
 ## A note on rights
 
 This is for songs the user has the right to use: their own recording, a class project under fair use, or a track with a permissive license. Mention once, briefly, that publishing a video using a commercial song outside class (YouTube, TikTok, Instagram) can get it muted or taken down. Don't lecture.
+
+## What it taught me about media or AI
+
+*To fill in.*

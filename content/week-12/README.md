@@ -23,3 +23,7 @@ The last class was December 2 (the course's repo for it is called week 13, becau
 My final project is [HumanTest](humantest.md), an in-person installation. A visitor walks in and is interrogated. A camera reads their face while a voice asks questions meant to decide whether they are human or AI, and on a screen they watch their own face being analyzed. The "test for humanity" turns out to be a test of conformity.
 
 This portfolio is the other half of the hand-in.
+
+## What it taught me about media or AI
+
+*To fill in.*

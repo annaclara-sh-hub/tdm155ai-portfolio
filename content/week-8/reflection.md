@@ -96,3 +96,7 @@ I built two kinds of "app in Chrome": Video Studio, a local app at localhost tha
 - *Boogie Wonderland*, Earth, Wind & Fire with The Emotions (1979).
 - Cast and crew:
 - Tools: Canon G7X, iMovie, Claude Code, and the week 6 skills.
+
+## What it taught me about media or AI
+
+*To fill in.*

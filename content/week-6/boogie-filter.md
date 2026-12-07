@@ -17,3 +17,7 @@ My [week 4 inspiration board](../week-4/inspiration-board.md) has two screenshot
 The same skill also holds the board's pacing (fast cuts on the bar in the choruses, one long take) for editing. Later I used it as a filter in [Video Studio](../week-7/video-studio.md), next to a cartoon filter and overlays like glitter and text.
 
 **Where it lives:** `~/.claude/skills/boogie-wonderland-style/SKILL.md`, with the measured numbers in `references/measurements.md`.
+
+## What it taught me about media or AI
+
+*To fill in.*

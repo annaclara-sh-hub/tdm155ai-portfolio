@@ -52,3 +52,7 @@ Use headphones with the microphone on, or the speakers feed back into it.
 ## Where it lives
 
 `~/tdm155ai-week-10/nextjs/app/track/gloves/` (`page.jsx`, `Gloves.jsx`, `mapping.js`) and `nextjs/lib/cv/gloves-audio.js`, in a separate local copy of the class repo (not the one in `~/AI`). It's not committed. A copy of the same files is in `~/Downloads/nextjs/`. To run it: `pnpm dev` in that `nextjs/` folder, then open `/track/gloves` in Chrome.
+
+## What it taught me about media or AI
+
+*To fill in.*

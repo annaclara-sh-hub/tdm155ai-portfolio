@@ -21,3 +21,7 @@ This was an exploration of a form of media I hadn't used, the week's step from c
 ## Videos
 
 *To add:* the videos of the session. I'm planning to make a funny edit of them.
+
+## What it taught me about media or AI
+
+*To fill in.*

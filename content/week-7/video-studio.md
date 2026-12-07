@@ -20,3 +20,7 @@ A local app (Python, standard library only, at `~/AI/video-studio/`) for getting
 `video-studio/board/` is a *Boogie Wonderland* sync board: the song's waveform, a lyric lane, and a lane per take, so you can see which take covers which line.
 
 *To add:* a screenshot of the app and of the board, saved in `nextjs/public/media/week-6/`.
+
+## What it taught me about media or AI
+
+*To fill in.*

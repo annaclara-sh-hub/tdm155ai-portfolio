@@ -24,6 +24,14 @@ My second request: footnotes should work like academic ones and put my writing i
 
 Because a wrong citation is worse than none, every suggested source is **looked up in OpenAlex and Open Library** before it can reach a footnote. Sources that are found get a tick and a link. Unfound ones are unticked, and if I include them anyway they're marked *[not verified]* in the draft.
 
+## What it taught me about AI
+
+**It wasn't useful, and I never used it on a real draft.** Its choices of what to move into a footnote looked close to random, so I couldn't trust any of them.
+
+At first I put that down to AI being bad at meaning. That's not quite right. Language models are good at meaning in the general sense: they can tell which sentences are about the same thing and summarize what a paragraph says. What they're bad at is the judgement this tool needed: deciding which passages matter **to my argument**. Whether a paragraph is the point or an aside depends on what I'm trying to say, and that intention mostly isn't on the page, especially in a draft. The model had to guess my main line before it could judge anything else, so one wrong guess threw off every call after it. There was also nothing to check its calls against. The citations could be verified in OpenAlex, but "is this a tangent?" has no database, so the tool couldn't catch its own bad calls.
+
+**What it was good at was building the tool.** The page, the API, the citation checks and the tests all worked on the first day, because each one had a clear spec and could be tested. That changed where I point AI: building the software around my work, not making the judgements inside it. It's why I put my effort into improving my own note-taking app, [Anna's note-taker](https://github.com/annaclarita/annas-notetaker), instead of a feature that decides what my writing means. That app is now becoming a website.
+
 ## How it was made
 
 Two commits, about 830 lines, with tests:

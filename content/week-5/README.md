@@ -2,7 +2,7 @@
 title: Week 5
 eyebrow: Week 5 · Oct 7
 headline: Green screen in the studio
-description: Exploring a new form in the studio: testing the green screen with a friend and brainstorming what it could do for the music video.
+description: "Exploring a new form in the studio: testing the green screen with a friend and brainstorming what it could do for the music video."
 order: [green-screen, sub-agents, footnote-detector, context-pack-ideas]
 ---
 
@@ -26,3 +26,7 @@ I also set up [a crew of nine sub-agents](sub-agents.md), one per job on a music
 In the class notebook app I built [Scrap or foot](footnote-detector.md), a footnote detector. It finds where a draft drifts, turns worthwhile asides into footnotes, and in academic mode suggests real, checked sources to put my claims in conversation with.
 
 The [context pack ideas](context-pack-ideas.md) are what a full pack for the project could hold.
+
+## What it taught me about media or AI
+
+Neither the crew nor the footnote detector turned out to be useful. Both depended on AI making judgements that had to be mine: what's funny, what's my concept, what matters to my argument. Both were good at the parts that could be checked. Since then I use AI to build the tools around my work rather than to judge the work, starting with my own note-taking app.

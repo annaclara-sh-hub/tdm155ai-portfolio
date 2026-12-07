@@ -509,3 +509,7 @@ Watch at [1:26 ↗](https://www.youtube.com/watch?v=fcnDmrtj6Sk&t=86s) · [2:04 
 
 *To fill in:* the three or four effects and camera ideas I'm actually using, and which section of the song each one goes in.
 
+## What it taught me about media or AI
+
+*To fill in.*
+

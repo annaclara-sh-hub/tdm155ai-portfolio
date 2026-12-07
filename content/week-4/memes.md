@@ -43,3 +43,7 @@ The joke: the FBI agent who is supposedly watching my phone, while I write a His
 ![Woman yelling at a cat: me, "you are a case study in state surveillance and I'm writing my HistSci 1852 paper on you"; my FBI agent, "I was just watching you eat salad"](/media/week-4/memes/fbi-agent-woman-yelling-at-cat-meme.png)
 
 **Where they live:** `~/AI/tdm155ai-week-4/output/`. The registration meme names a real staff member, so I'd crop or rename that one before sharing it beyond the class.
+
+## What it taught me about media or AI
+
+*To fill in.*

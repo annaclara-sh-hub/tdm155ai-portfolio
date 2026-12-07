@@ -17,3 +17,7 @@ order: [finishing-the-video, reflection]
 I [finished the music video](finishing-the-video.md). I shot 27 takes, synced them on a shared Sync Board, wrote a `compress-video` skill when the footage filled my disk, and edited everything in Video Studio, with AI cartoon clips. Then I cut a six-minute reflection video and wrote up [what broke along the way](reflection.md).
 
 My context repository is the GitHub repo [boogie-wonderland-music-video](https://github.com/annaclara-sh-hub/boogie-wonderland-music-video), shared with mkuzmick.
+
+## What it taught me about media or AI
+
+*To fill in.*

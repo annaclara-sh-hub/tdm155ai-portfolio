@@ -18,3 +18,7 @@ The turn-in is a video: two short tutorials, or two contrasting shots or scenes.
 ## What I did
 
 *To fill in:* which challenge, the two shots, and what changed between them.
+
+## What it taught me about media or AI
+
+*To fill in.*

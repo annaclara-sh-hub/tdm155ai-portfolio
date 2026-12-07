@@ -677,3 +677,7 @@ Department of Social Relations
 Harvard University
 Emerson Hall
 Cambridge 38, Massachusetts
+
+## What it taught me about media or AI
+
+*To fill in.*

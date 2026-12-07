@@ -30,7 +30,13 @@ At this point the plan was a **silly, upbeat music video** filmed with friends o
 
 I ended up not including it, because it was kind of useless for this video.
 
-*To fill in:* what it suggested that didn't fit.
+## What it taught me about AI
+
+**Most of the crew wasn't useful.** Nine agents, one per job on a film set, looked like a production team, but most of them never produced anything I kept. No output from any of them was saved.
+
+Looking back, the ones that failed were the ones whose job was **taste**: the concept writer, the joke doctor, the test audience. They were briefed on a generic "silly, upbeat music video," not on the video I actually wanted, so they could only produce generic ideas. Which gag is funny, which concept is mine, and what an audience will feel all depend on who's making the video and for whom, and a one-paragraph brief doesn't carry that.
+
+The jobs that survived were **mechanical**: finding the beats and lining takes up with the song. Those have a right answer, so I could tell whether they worked. They became skills in week 6, a single repeatable step rather than a whole crew. The same pattern shows up in the [footnote detector](footnote-detector.md): AI was useful where the result could be checked, and not where the judgement had to be mine.
 
 ## What happened next
 

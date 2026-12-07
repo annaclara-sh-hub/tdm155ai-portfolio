@@ -51,3 +51,7 @@ One prompt, `collective effervescence`, sent to the first twenty text-to-image e
 ## What I noticed
 
 *To fill in:* which models read the phrase as a crowd, a concert, or a ritual, and which turned it into abstract light or bubbles.
+
+## What it taught me about media or AI
+
+*To fill in.*

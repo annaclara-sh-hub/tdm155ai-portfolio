@@ -54,3 +54,7 @@ Summarise for the user: tempo, the section layout, and the lines they're likely 
 - Tested on a synthetic song with known answers: tempo exact, beats within 10 ms, section boundaries exact, line starts within 50 ms with pasted lyrics.
 - Real songs: the bar numbering starts from the first downbeat the tracker found and can be off by a beat or two if the song opens with a pickup or a free-time intro; `--clicks` reveals it. Songs that speed up or slow down get a grid that follows them only loosely.
 - Lyric lines with `(guessed)` in the Matched column had no words recognised; their time is interpolated between neighbours. Check them by ear.
+
+## What it taught me about media or AI
+
+*To fill in.*

@@ -37,3 +37,7 @@ I edited the video in [Video Studio](../week-7/video-studio.md), adding to the a
 
 - **The reflection video.** Claude transcribed my two takes and cut them to six minutes, including the raw seven-minute take, with section titles and picture-in-picture shots of the app.
 - **The context repository.** I asked for *everything* related to the music video to go into one GitHub repository, [boogie-wonderland-music-video](https://github.com/annaclara-sh-hub/boogie-wonderland-music-video) (private). It holds the inspiration board, set photos, song map, the app with its full commit history, the final timeline, the AI clips, every export and the reflection. The videos are in its `media` release. I shared it with mkuzmick.
+
+## What it taught me about media or AI
+
+*To fill in.*
