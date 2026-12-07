@@ -97,3 +97,19 @@ export function paragraphs(markdown) {
 export function plainText(md) {
   return (md || "").replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*_`]/g, "").trim();
 }
+
+// Split a transcription page into its blocks: each "## IMG_xxxx" heading with its scan and text.
+export function scanBlocks(markdown) {
+  const parts = markdown.split(/^(?=##\s+IMG_|###\s+IMG_)/m);
+  const head = parts.shift();
+  return {
+    head,
+    blocks: parts.map((part) => {
+      const title = part.match(/^#{2,3}\s+(.+)$/m)?.[1]?.trim() || "";
+      const rest = part.replace(/^#{2,3}\s+.+$/m, "");
+      const img = rest.match(/!\[([^\]]*)\]\(([^)\s]+)\)/);
+      return { title, img: img ? { alt: img[1], src: img[2] } : null, text: rest.replace(/!\[[^\]]*\]\([^)\s]+\)/, "").replace(/^\s*---\s*$/gm, "").trim() };
+    }),
+  };
+}
+

@@ -230,3 +230,11 @@ kbd { font-family: var(--f-mono); font-size: .9em; padding: 2px 6px; border: 1px
 .scan-img img { width: 100%; height: auto; display: block; box-shadow: 0 10px 30px #0003; }
 .scan-text { font: 400 15px/1.6 var(--f-typewriter, monospace); font-family: var(--f-mono); font-size: 14px; }
 @media (max-width: 760px) { .scan-row { grid-template-columns: 1fr; } .scan-img { position: static; } }
+
+/* lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 4vh 4vw; background: color-mix(in srgb, var(--bg) 92%, #000); }
+.lightbox figure { margin: 0; max-width: 100%; max-height: 100%; display: grid; gap: 12px; }
+.lightbox img { max-width: 92vw; max-height: 80vh; object-fit: contain; display: block; margin: 0 auto; }
+.lightbox figcaption { font: 500 13px/1.45 var(--f-mono); color: var(--ink); text-align: center; max-width: 80ch; margin: 0 auto; }
+.lightbox figcaption span { display: block; opacity: .55; font-size: 11px; margin-top: 6px; }
+.lightbox-close { position: absolute; top: 14px; right: 70px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--ink); background: none; color: var(--ink); font-size: 22px; cursor: pointer; }

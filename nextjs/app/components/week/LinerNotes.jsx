@@ -1,23 +1,8 @@
 import Link from "next/link";
 import Markdown from "../Markdown.jsx";
 import Taught from "./Taught.jsx";
-import { body, withoutTaught } from "../../../lib/sections.mjs";
+import { body, scanBlocks, withoutTaught } from "../../../lib/sections.mjs";
 import { cdNumber } from "../../../archive/cds.mjs";
-
-// Split a transcription page into its blocks: each "## IMG_xxxx" heading with its scan and text.
-function scanBlocks(markdown) {
-  const parts = markdown.split(/^(?=##\s+IMG_|###\s+IMG_)/m);
-  const head = parts.shift();
-  return {
-    head,
-    blocks: parts.map((part) => {
-      const title = part.match(/^#{2,3}\s+(.+)$/m)?.[1]?.trim() || "";
-      const rest = part.replace(/^#{2,3}\s+.+$/m, "");
-      const img = rest.match(/!\[([^\]]*)\]\(([^)\s]+)\)/);
-      return { title, img: img ? { alt: img[1], src: img[2] } : null, text: rest.replace(/!\[[^\]]*\]\([^)\s]+\)/, "").replace(/^\s*---\s*$/gm, "").trim() };
-    }),
-  };
-}
 
 // A sub-page, in its week's palette and type: the "liner notes" inside the album.
 export default function LinerNotes({ cd, group, doc }) {
