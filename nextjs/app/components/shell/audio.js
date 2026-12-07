@@ -3,8 +3,8 @@
 // The archive's sound engine: one AudioContext for the whole site, one soundtrack per CD, crossfades between them,
 // a global mute, and an analyser for the players' waveforms.
 //
-// No commercial music. A CD whose soundtrack.src (archive/cds.mjs) is null plays an original loop composed here,
-// in code, at run time. Set src to a file you have the rights to and that file plays instead.
+// Each CD's soundtrack.src (archive/cds.mjs) is a 30-second clip of a song in public/audio/. A CD whose src is null
+// plays an original loop composed here, in code, at run time, instead.
 //
 // Browsers only allow sound after a user gesture, so nothing starts on page load: the click, tap or Enter that
 // opens a CD calls unlock(), and a visitor who lands on a week page directly gets a play button.
@@ -12,7 +12,8 @@
 const MUTE_KEY = "cd-archive-muted";
 const VOLUME_KEY = "cd-archive-volume";
 const FADE = 1.6;
-const PREVIEW = 10; // each soundtrack plays for its first ten seconds, fading out over the last OUTRO
+const PREVIEW = 10; // a generated loop plays for ten seconds, fading out over the last OUTRO
+const SONG = 30; // a song file (public/audio/, 30-second clips) plays all of its 30 seconds
 const OUTRO = 1.5;
 
 const hz = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
@@ -300,12 +301,13 @@ class Engine {
     if (this.track?.n === cd.n) return;
     this.stop(FADE);
     const track = cd.soundtrack?.src ? this.fileTrack(cd) : this.loopTrack(cd);
-    track.length = PREVIEW;
+    const length = cd.soundtrack?.src ? SONG : PREVIEW;
+    track.length = length;
     track.timer = setTimeout(() => {
       if (this.track !== track) return;
       this.wanted = null;
       this.stop(OUTRO);
-    }, (PREVIEW - OUTRO) * 1000);
+    }, (length - OUTRO) * 1000);
     this.track = track;
     this.emit();
   }
