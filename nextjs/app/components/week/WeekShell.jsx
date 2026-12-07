@@ -7,14 +7,16 @@ import { cds, cdNumber } from "../../../archive/cds.mjs";
 import { useArchive, useEngineState } from "../shell/ArchiveShell.jsx";
 import { getEngine } from "../shell/audio.js";
 import CoverArt, { SpineArt } from "../covers/CoverArt.jsx";
+import Case3D from "../covers/Case3D.jsx";
+import { MINI_POSE } from "../shell/stage.js";
 
-// The packaging around every week: the obi strip (disc badge, back to shelf, tracklist), the neighbouring CDs'
-// spines at the screen edges, the soundtrack player, and Esc. It should feel like album packaging, not a navbar.
+// The packaging around every week: the "now viewing" bar (back to the shelf, tracklist, previous week, the mini CD,
+// next week), the neighbouring CDs' spines at the screen edges, the soundtrack player, and Esc.
 export default function WeekShell({ n, tracks = [], page = null, children }) {
   const cd = cds[n - 1];
   const prev = cds[n - 2] || null;
   const next = cds[n] || null;
-  const { goToCd, backToShelf, arrived } = useArchive();
+  const { goToCd, backToShelf, arrived, flight } = useArchive();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const engine = useEngineState();
@@ -22,6 +24,9 @@ export default function WeekShell({ n, tracks = [], page = null, children }) {
   const nn = cdNumber(n);
 
   useEffect(() => {
+    router.prefetch("/");
+    if (prev) router.prefetch(`/${prev.week}`);
+    if (next) router.prefetch(`/${next.week}`);
     arrived(n);
     const e = getEngine();
     if (e.unlocked) e.play(cd);
@@ -51,18 +56,36 @@ export default function WeekShell({ n, tracks = [], page = null, children }) {
 
   return (
     <div className={`album w${nn}${page ? " album-liner" : ""}`} style={{ ...vars, "--cd": cd.color }} data-cd={n}>
-      <nav className="obi" aria-label="Album" data-playing={playing || undefined}>
-        <button type="button" onClick={() => backToShelf(cd)} title="Back to the shelf (Esc)">
-          <span aria-hidden="true">←</span><span className="obi-shelf-label">Shelf</span>
-        </button>
-        <Link href={`/${cd.week}`} className="obi-num" aria-label={`CD ${n} of 12, ${cd.album}`}>
-          <span className="obi-disc" aria-hidden="true" />
-          <b>CD {nn}</b><span>/ 12</span>
-        </Link>
-        <button type="button" aria-expanded={open} aria-controls="tracklist" onClick={() => setOpen((o) => !o)}>
-          <span aria-hidden="true">≡</span><span className="obi-tracks-label">Tracklist</span>
-        </button>
-      </nav>
+      <header className="nowbar" data-playing={playing || undefined}>
+        <div className="nowbar-side">
+          <button type="button" className="nowbar-btn" onClick={() => backToShelf(cd)} title="Back to the shelf (Esc)">
+            <span aria-hidden="true">←</span><span className="nowbar-label">Back to the shelf</span>
+          </button>
+          <button type="button" className="nowbar-btn" aria-expanded={open} aria-controls="tracklist" onClick={() => setOpen((o) => !o)}>
+            <span aria-hidden="true">≡</span><span className="nowbar-label">Tracklist</span>
+          </button>
+        </div>
+        <nav className="nowbar-center" aria-label="Weeks">
+          <button type="button" className="nowbar-step nowbar-prev" onClick={() => prev && goToCd(prev)} disabled={!prev} aria-label={prev ? `Previous week: week ${prev.n}, ${prev.album}` : "No previous week"}>
+            <span className="nowbar-arrow" aria-hidden="true">←</span>
+            <span className="nowbar-step-text"><span>Previous week</span>{prev && <small>{prev.album}</small>}</span>
+          </button>
+          <Link href={`/${cd.week}`} className="nowbar-now" aria-label={`Now viewing CD ${n} of 12, ${cd.album}`}>
+            <span className="nowbar-kicker" aria-hidden="true">Now viewing</span>
+            <span className="nowbar-row">
+              <span className="nowbar-cd" data-now-cd="" data-hidden={(flight?.kind === "open" && flight.cd.n === n) || undefined}>
+                <Case3D cd={cd} size={40} style={{ "--pose": MINI_POSE }} />
+              </span>
+              <span className="nowbar-title"><b>CD {nn}</b> {cd.album}</span>
+            </span>
+          </Link>
+          <button type="button" className="nowbar-step nowbar-next" onClick={() => next && goToCd(next)} disabled={!next} aria-label={next ? `Next week: week ${next.n}, ${next.album}` : "No next week"}>
+            <span className="nowbar-step-text"><span>Next week</span>{next && <small>{next.album}</small>}</span>
+            <span className="nowbar-arrow" aria-hidden="true">→</span>
+          </button>
+        </nav>
+        <div className="nowbar-side" aria-hidden="true" />
+      </header>
 
       {open && (
         <div id="tracklist" className="tracklist" role="dialog" aria-label={`${cd.album}: tracklist`}>

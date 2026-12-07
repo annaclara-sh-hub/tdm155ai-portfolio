@@ -4,13 +4,14 @@
 // texture files): the cases are clear plastic shells with a paper spine, a paper cover, a tray and a disc inside;
 // the wood and the wall are painted on canvases. The opening sequence is a GSAP timeline on the case and camera.
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, RoundedBox, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 import gsap from "gsap";
 import { cds } from "../../../archive/cds.mjs";
 import { paintCover, paintSpine } from "../covers/paint.js";
+import { OPEN_COVER_FRACTION } from "../shell/stage.js";
 
 // jewel case, in scene units (1 unit ≈ 11 cm)
 const T = 0.1;      // thickness (spine width)
@@ -98,7 +99,7 @@ function useCaseTextures(onReady) {
   return tex;
 }
 
-function JewelCase({ cd, index, textures, groupRef, onOver, onOut, onClick }) {
+const JewelCase = memo(function JewelCase({ cd, index, textures, groupRef }) {
   const shell = useMemo(() => new THREE.MeshPhysicalMaterial({
     color: "#ffffff", roughness: 0.06, metalness: 0, transparent: true, opacity: 0.16,
     clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 2.2, depthWrite: false, side: THREE.DoubleSide,
@@ -109,9 +110,6 @@ function JewelCase({ cd, index, textures, groupRef, onOver, onOut, onClick }) {
       ref={groupRef}
       position={[slotX(index), H / 2, jitter[index].z]}
       rotation={[0, jitter[index].ry, jitter[index].rz]}
-      onPointerOver={(e) => { e.stopPropagation(); onOver(index); }}
-      onPointerOut={(e) => { e.stopPropagation(); onOut(index); }}
-      onClick={(e) => { e.stopPropagation(); if (e.delta > 12) return; /* a swipe, not a tap */ onClick(index); }}
     >
       {/* paper spine, behind the clear hinge */}
       <mesh position={[0, 0, D / 2 - 0.006]}>
@@ -135,9 +133,7 @@ function JewelCase({ cd, index, textures, groupRef, onOver, onOut, onClick }) {
       </mesh>
       {/* clear shell, edges a little whiter like real polystyrene */}
       <RoundedBox args={[T, H, D]} radius={0.008} smoothness={2} material={shell} castShadow />
-      {/* not pickable: three.js tests lines with a 1-unit tolerance, so a pulled-out case would grab the pointer
-          from across the shelf */}
-      <lineSegments geometry={edges} raycast={() => null}>
+      <lineSegments geometry={edges}>
         <lineBasicMaterial color="#ffffff" transparent opacity={0.28} />
       </lineSegments>
       {/* hinge bar along the spine */}
@@ -147,7 +143,7 @@ function JewelCase({ cd, index, textures, groupRef, onOver, onOut, onClick }) {
       </mesh>
     </group>
   );
-}
+});
 
 function Room({ wood, wall }) {
   const plankTop = useMemo(() => { const t = wood.clone(); t.needsUpdate = true; t.repeat.set(1, 1); return t; }, [wood]);
@@ -197,9 +193,15 @@ function Room({ wood, wall }) {
   );
 }
 
-function coverDistance(aspect) {
-  const visH = Math.min(COVER, COVER / aspect) * 0.985;
-  return visH / 2 / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+
+// Where an opened case stands so its cover fills OPEN_COVER_FRACTION of the screen: brought forward from the shelf
+// rather than the camera rushing in, so the case never overshoots that size on the way.
+function openPose(baseZ, aspect) {
+  // the cover is a square COVER wide: make it OPEN_COVER_FRACTION of the screen's height, or of its width if that's shorter
+  const visH = COVER / (OPEN_COVER_FRACTION * Math.min(1, aspect));
+  const dist = visH / 2 / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+  const caseZ = Math.max(0.95, baseZ - T / 2 - dist);
+  return { caseZ, camZ: caseZ + T / 2 + dist };
 }
 
 function Director({ selected, hovered, opening, returning, reduced, refs, onOpened, onReturned, sweep, ready }) {
@@ -224,17 +226,17 @@ function Director({ selected, hovered, opening, returning, reduced, refs, onOpen
     mode.current = "opening";
     if (reduced) { onOpened(opening); return; }
     const caseY = 0.7;
-    const zFront = 1.55;
+    const { caseZ, camZ } = openPose(base.current.z, aspectRef.current);
+    // under a second: out of the row, to the middle, turned to face you. The page then takes the cover from here.
     const tl = gsap.timeline({ onComplete: () => onOpened(opening) });
-    tl.to(g.position, { z: 0.95, duration: 0.45, ease: "power2.out" })
-      .to(g.rotation, { z: 0, duration: 0.45, ease: "power2.out" }, 0)
-      .to(g.position, { x: 0, y: caseY, z: zFront, duration: 0.75, ease: "power3.inOut" }, 0.35)
-      .to(camera.position, { x: 0, y: caseY, duration: 0.75, ease: "power3.inOut" }, 0.35)
-      .to(lookY, { current: caseY, duration: 0.75, ease: "power3.inOut" }, 0.35)
-      .to(g.rotation, { y: -Math.PI / 2, x: 0, duration: 1.0, ease: "power2.inOut" }, 0.95)
-      .fromTo(sweep.current.position, { x: -2.2 }, { x: 2.2, duration: 1.2, ease: "sine.inOut" }, 0.95)
-      .fromTo(sweep.current, { intensity: 0 }, { intensity: 6, duration: 0.4, yoyo: true, repeat: 1 }, 1.05)
-      .to(camera.position, { z: () => zFront + T / 2 + coverDistance(aspectRef.current), duration: 0.85, ease: "power2.in" }, 1.75);
+    tl.to(g.position, { z: 0.95, duration: 0.25, ease: "power2.out" })
+      .to(g.rotation, { z: 0, x: 0, duration: 0.25, ease: "power2.out" }, 0)
+      .to(g.position, { x: 0, y: caseY, z: caseZ, duration: 0.55, ease: "power3.inOut" }, 0.15)
+      .to(camera.position, { x: 0, y: caseY, z: camZ, duration: 0.6, ease: "power3.inOut" }, 0.15)
+      .to(lookY, { current: caseY, duration: 0.6, ease: "power3.inOut" }, 0.15)
+      .to(g.rotation, { y: -Math.PI / 2, duration: 0.6, ease: "power2.inOut" }, 0.25)
+      .fromTo(sweep.current.position, { x: -2.2 }, { x: 2.2, duration: 0.8, ease: "sine.inOut" }, 0.2)
+      .fromTo(sweep.current, { intensity: 0 }, { intensity: 6, duration: 0.3, yoyo: true, repeat: 1 }, 0.3);
     if (process.env.NODE_ENV !== "production") window.__cdTimeline = tl; // lets a test step through the sequence
     return () => tl.kill();
   }, [opening]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -245,25 +247,25 @@ function Director({ selected, hovered, opening, returning, reduced, refs, onOpen
     const i = returning;
     const g = refs.current[i];
     if (!g) return;
-    const caseY = 0.7, zFront = 1.55;
+    const caseY = 0.7;
     if (reduced) { mode.current = "browse"; onReturned(); return; }
-    g.position.set(0, caseY, zFront);
+    const { caseZ, camZ } = openPose(base.current.z, aspect);
+    g.position.set(0, caseY, caseZ);
     g.rotation.set(0, -Math.PI / 2, 0);
-    camera.position.set(0, caseY, zFront + T / 2 + coverDistance(aspect));
+    camera.position.set(0, caseY, camZ);
     lookY.current = caseY;
     onReturned();
-    const tl = gsap.timeline({ delay: 0.15, onComplete: () => { mode.current = "browse"; } });
-    tl.to(camera.position, { z: base.current.z, y: base.current.y, x: Math.abs(slotX(i)) > 0 && aspect < 1.2 ? slotX(i) : 0, duration: 1.0, ease: "power2.out" })
-      .to(lookY, { current: LOOK_Y, duration: 1.0, ease: "power2.out" }, 0)
-      .to(g.rotation, { y: jitter[i].ry, duration: 0.9, ease: "power2.inOut" }, 0.2)
-      .to(g.position, { x: slotX(i), y: H / 2 + PULL_Y, z: 0.95, duration: 0.7, ease: "power3.inOut" }, 0.7)
-      .to(g.position, { z: PULL_Z, duration: 0.45, ease: "power2.out" }, 1.35);
+    const tl = gsap.timeline({ delay: 0.1, onComplete: () => { mode.current = "browse"; } });
+    tl.to(camera.position, { z: base.current.z, y: base.current.y, x: Math.abs(slotX(i)) > 0 && aspect < 1.2 ? slotX(i) : 0, duration: 0.8, ease: "power2.out" })
+      .to(lookY, { current: LOOK_Y, duration: 0.8, ease: "power2.out" }, 0)
+      .to(g.rotation, { y: PULL_TURN, duration: 0.6, ease: "power2.inOut" }, 0.1)
+      .to(g.position, { x: slotX(i), y: H / 2 + PULL_Y, z: PULL_Z, duration: 0.7, ease: "power3.inOut" }, 0.3);
     if (process.env.NODE_ENV !== "production") window.__cdTimeline = tl;
     return () => tl.kill();
   }, [returning, ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useFrame((state, dt) => {
-    const k = 1 - Math.pow(0.0015, dt);
+    const k = 1 - Math.pow(0.00004, dt); // settles in about a third of a second
     if (mode.current === "browse") {
       refs.current.forEach((g, i) => {
         if (!g) return;
@@ -290,10 +292,39 @@ function Director({ selected, hovered, opening, returning, reduced, refs, onOpen
   return null;
 }
 
-export default function ShelfScene({ selected, hovered, opening, returning, reduced, onHover, onSelect, onOpen, onOpened, onReturned, onReady }) {
+// Which case is under the pointer. Worked out from where the pointer meets the plane of the spines, not by hitting
+// the 3D cases: a pulled-out case is turned and sticks out over its neighbours, and would keep the pointer after it
+// had visibly moved on.
+function Picker({ pickRef, selectedRef }) {
+  const { camera, gl } = useThree();
+  useEffect(() => {
+    const ray = new THREE.Raycaster();
+    const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -(D / 2 + 0.04));
+    const hit = new THREE.Vector3();
+    pickRef.current = (clientX, clientY) => {
+      const r = gl.domElement.getBoundingClientRect();
+      ray.setFromCamera({ x: ((clientX - r.left) / r.width) * 2 - 1, y: -((clientY - r.top) / r.height) * 2 + 1 }, camera);
+      if (!ray.ray.intersectPlane(plane, hit) || hit.y < -0.02 || hit.y > H + 0.15) return null;
+      const sel = selectedRef.current;
+      let best = null, bestD = GAP * 0.75;
+      cds.forEach((_, i) => {
+        const d = Math.abs(hit.x - (slotX(i) + (sel != null && i > sel ? PART : 0)));
+        if (d < bestD) { best = i; bestD = d; }
+      });
+      return best;
+    };
+    return () => { pickRef.current = null; };
+  }, [camera, gl, pickRef, selectedRef]);
+  return null;
+}
+
+export default function ShelfScene({ selected, hovered, opening, returning, reduced, pickRef, onOpened, onReturned, onReady }) {
+  const selectedRef = useRef(selected);
+  selectedRef.current = selected;
   const [ready, setReady] = useState(false);
   const textures = useCaseTextures(() => { setReady(true); onReady?.(); });
   const refs = useRef([]);
+  const setRef = useMemo(() => cds.map((_, i) => (el) => { refs.current[i] = el; }), []);
   const sweep = useRef();
   const [wood, wall] = useMemo(() => [woodTexture(), wallTexture()], []);
 
@@ -303,7 +334,6 @@ export default function ShelfScene({ selected, hovered, opening, returning, redu
       dpr={[1, 1.75]}
       camera={{ position: [0, 0.7, 4.35], fov: FOV, near: 0.05, far: 30 }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
-      onPointerMissed={() => onHover(null)}
       aria-hidden="true"
     >
       <color attach="background" args={["#130d0a"]} />
@@ -326,13 +356,11 @@ export default function ShelfScene({ selected, hovered, opening, returning, redu
           cd={cd}
           index={i}
           textures={textures?.[i]}
-          groupRef={(el) => (refs.current[i] = el)}
-          onOver={(n) => { onHover(n); document.body.style.cursor = "pointer"; }}
-          onOut={() => { onHover(null); document.body.style.cursor = ""; }}
-          onClick={(n) => { onSelect(n); onOpen(n); }}
+          groupRef={setRef[i]}
         />
       ))}
       {!reduced && <Sparkles count={60} scale={[3, 1.6, 2]} position={[0, 0.8, 0.6]} size={1.4} speed={0.15} opacity={0.35} color="#ffdcb0" />}
+      <Picker pickRef={pickRef} selectedRef={selectedRef} />
       <Director selected={selected} hovered={hovered} opening={opening} returning={returning} reduced={reduced} refs={refs} onOpened={onOpened} onReturned={onReturned} sweep={sweep} ready={ready} />
     </Canvas>
   );

@@ -1,13 +1,14 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { cds } from "../../../archive/cds.mjs";
 import { getEngine } from "./audio.js";
-import CoverArt from "../covers/CoverArt.jsx";
+import Case3D from "../covers/Case3D.jsx";
+import { MINI_POSE, openCaseRect } from "./stage.js";
 
-// The frame that stays mounted across every route: the transition curtain (a full-screen cover that hides the
-// route change between the shelf and a week), the sound engine, and the global mute.
+// The frame that stays mounted across every route: the page transitions (the flying cover between the shelf and a
+// week's top bar, and the fade between weeks), the sound engine, and the global mute.
 
 const ArchiveContext = createContext(null);
 export const useArchive = () => useContext(ArchiveContext);
@@ -34,59 +35,111 @@ export default function ArchiveShell({ children }) {
   const router = useRouter();
   const pathname = usePathname();
   const reduced = useReducedMotion();
-  const [curtain, setCurtain] = useState(null); // { cd, phase: "in" | "out", kind }
+  // The flying cover: { cd, kind: "open" | "close" }. On "open" it starts where the 3D case ends (a centred square)
+  // and lands on the mini CD in the week's top bar; on "close" it does the reverse.
+  const [flight, setFlight] = useState(null);
+  const flightRef = useRef(null);
+  flightRef.current = flight;
+  const flyer = useRef(null);   // moves and scales (2D)
+  const flyerBox = useRef(null); // turns (3D)
   const timers = useRef([]);
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  // Shelf → week. Called once the 3D case fills the screen (or straight away with reduced motion).
+  const leaving = (on) => {
+    if (on) document.documentElement.dataset.leaving = "";
+    else delete document.documentElement.dataset.leaving;
+  };
+  // a new page has arrived: let it fade in
+  useEffect(() => { leaving(false); }, [pathname]);
+
+  // the transform that puts the flyer (laid out where the opened case is) over another case's outline
+  const over = (r) => {
+    const c = openCaseRect();
+    return `translate(${r.x - c.x}px, ${r.y - c.y}px) scale(${r.w / c.w})`;
+  };
+  const miniRect = () => {
+    const el = document.querySelector("[data-now-cd]");
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return { x: r.left, y: r.top, w: r.width, h: r.height };
+  };
+
+  // Shelf → week. Called once the 3D case faces the camera (or straight away with reduced motion).
   const openCd = useCallback((cd) => {
     const engine = getEngine();
     engine.unlock();
     engine.play(cd);
-    setCurtain({ cd, phase: "in", kind: "open" });
+    if (!reduced) setFlight({ cd, kind: "open" });
     router.push(`/${cd.week}`);
-  }, [router]);
+  }, [router, reduced]);
 
-  // Week → week (previous / next / tracklist).
+  // Week → week (previous / next / tracklist): a quick fade, the top bar stays put.
   const goToCd = useCallback((cd) => {
     const engine = getEngine();
     if (engine.unlocked || engine.state().playing) engine.play(cd);
-    setCurtain({ cd, phase: "in", kind: "swap" });
-    later(() => router.push(`/${cd.week}`), reduced ? 0 : 380);
+    if (reduced) return router.push(`/${cd.week}`);
+    leaving(true);
+    later(() => router.push(`/${cd.week}`), 200);
   }, [router, reduced]);
 
-  // Week → shelf.
+  // Week → shelf: the mini CD grows back to the middle of the screen, where the 3D case picks it up.
   const backToShelf = useCallback((cd) => {
     getEngine().stop(1.4);
-    if (!cd) return router.push("/");
-    setCurtain({ cd, phase: "in", kind: "close" });
-    later(() => router.push(`/?cd=${cd.n}`), reduced ? 0 : 420);
+    if (!cd || reduced || !miniRect()) return router.push(cd ? `/?cd=${cd.n}` : "/");
+    setFlight({ cd, kind: "close", from: miniRect() });
+    leaving(true);
+    later(() => router.push(`/?cd=${cd.n}`), 520);
   }, [router, reduced]);
 
-  // The destination says it's ready: lift the curtain.
+  // "close": animate from the mini CD to the middle as soon as the flyer is on screen
+  useLayoutEffect(() => {
+    if (flight?.kind !== "close" || !flyer.current) return;
+    const timing = { duration: 520, easing: "cubic-bezier(.3,.7,.2,1)", fill: "forwards" };
+    flyer.current.animate([{ transform: over(flight.from) }, { transform: "none" }], timing);
+    flyerBox.current?.animate([{ transform: MINI_POSE }, { transform: "rotateY(0deg) rotateX(0deg)" }], timing);
+  }, [flight]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The destination is ready. A week (n given) catches an "open" flyer in its mini CD; the shelf (no n) takes over
+  // from a "close" flyer once its case is in place.
   const arrived = useCallback((n) => {
-    setCurtain((c) => (c && (!n || c.cd.n === n) ? { ...c, phase: "out" } : c));
-    later(() => setCurtain((c) => (c?.phase === "out" ? null : c)), reduced ? 250 : 1300);
-  }, [reduced]);
+    const f = flightRef.current;
+    const el = flyer.current;
+    if (!f || !el) return;
+    if (n && f.kind === "open" && f.cd.n === n) {
+      requestAnimationFrame(() => {
+        const to = miniRect();
+        if (!to) return setFlight(null);
+        const timing = { duration: 700, easing: "cubic-bezier(.5,0,.15,1)", fill: "forwards" };
+        // the turn leads the shrink a little, so the case reads as a 3D object the whole way
+        flyerBox.current?.animate([{ transform: "rotateY(0deg) rotateX(0deg)" }, { transform: MINI_POSE }], { ...timing, easing: "cubic-bezier(.4,0,.2,1)" });
+        el.animate([{ transform: "none" }, { transform: over(to) }], timing)
+          .finished.then(() => setFlight((x) => (x === f ? null : x)), () => {});
+      });
+    } else if (!n && f.kind === "close") {
+      el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 150, fill: "forwards" })
+        .finished.then(() => setFlight((x) => (x === f ? null : x)), () => {});
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Never leave a curtain stuck (e.g. browser back during a transition).
+  // Never leave a flyer stuck (e.g. browser back mid-transition).
   useEffect(() => {
-    if (!curtain) return;
-    const id = setTimeout(() => setCurtain((c) => (c === curtain && c.phase === "in" ? { ...c, phase: "out" } : c)), 4000);
+    if (!flight) return;
+    const id = setTimeout(() => setFlight((x) => (x === flight ? null : x)), 4000);
     return () => clearTimeout(id);
-  }, [curtain]);
+  }, [flight]);
 
-  const value = useMemo(() => ({ openCd, goToCd, backToShelf, arrived, reduced, curtain }), [openCd, goToCd, backToShelf, arrived, reduced, curtain]);
+  const value = useMemo(() => ({ openCd, goToCd, backToShelf, arrived, reduced, flight }), [openCd, goToCd, backToShelf, arrived, reduced, flight]);
   const print = pathname?.startsWith("/print");
+  const start = flight && typeof window !== "undefined" ? openCaseRect() : null;
 
   return (
     <ArchiveContext.Provider value={value}>
       {children}
       {!print && <MuteButton />}
-      {curtain && (
-        <div className={`curtain curtain-${curtain.phase} curtain-${curtain.kind}${reduced ? " curtain-reduced" : ""}`} style={{ "--cd": curtain.cd.color }} aria-hidden="true">
-          <CoverArt cd={curtain.cd} className="curtain-cover" alt="" />
+      {flight && (
+        <div ref={flyer} className="flyer" style={{ left: start.x, top: start.y, transform: flight.kind === "close" ? over(flight.from) : undefined }} aria-hidden="true">
+          <Case3D cd={flight.cd} size={start.s} boxRef={flyerBox} style={flight.kind === "close" ? { "--pose": MINI_POSE } : undefined} />
         </div>
       )}
     </ArchiveContext.Provider>

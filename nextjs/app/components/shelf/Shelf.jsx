@@ -2,10 +2,11 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { cds, cdNumber, archive } from "../../../archive/cds.mjs";
 import { useArchive } from "../shell/ArchiveShell.jsx";
 import { getEngine } from "../shell/audio.js";
-import { SpineArt } from "../covers/CoverArt.jsx";
+import { SpineArt, coverURL } from "../covers/CoverArt.jsx";
 
 const ShelfScene = dynamic(() => import("./ShelfScene.jsx"), { ssr: false });
 
@@ -27,6 +28,17 @@ export default function Shelf({ albums }) {
   const [returning, setReturning] = useState(null);
   const [gl, setGl] = useState(null);
   const touch = useRef(null);
+  const swiped = useRef(false);
+  const pickRef = useRef(null);
+  const router = useRouter();
+
+  // get every week page and the small covers ready while the visitor browses, so opening a CD doesn't wait
+  useEffect(() => {
+    const id = (window.requestIdleCallback || setTimeout)(() => {
+      cds.forEach((c) => { router.prefetch(`/${c.week}`); coverURL(c, 512); });
+    });
+    return () => (window.cancelIdleCallback || clearTimeout)(id);
+  }, [router]);
 
   // ?cd=N: we've just come back from that CD
   useEffect(() => {
@@ -72,20 +84,33 @@ export default function Shelf({ albums }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [move, open, selected, opening]);
 
-  const onPointerDown = (e) => { if (e.pointerType !== "mouse") touch.current = { x: e.clientX, y: e.clientY, t: Date.now() }; };
+  const pick = (e) => (e.target.closest?.(".shelf-stage") ? pickRef.current?.(e.clientX, e.clientY) ?? null : null);
+  const onPointerMove = (e) => {
+    if (e.pointerType !== "mouse" || opening != null) return;
+    // browsers also send a move, with no movement, when the page changes under a resting mouse: coming back to the
+    // shelf must not select whatever CD happens to be under the cursor
+    if (!e.movementX && !e.movementY) return;
+    hover(pick(e));
+  };
+  const onPointerDown = (e) => { swiped.current = false; if (e.pointerType !== "mouse") touch.current = { x: e.clientX, y: e.clientY, t: Date.now() }; };
   const onPointerUp = (e) => {
     const t = touch.current;
     touch.current = null;
     if (!t) return;
     const dx = e.clientX - t.x, dy = e.clientY - t.y;
-    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.3) move(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped.current = true; move(dx < 0 ? 1 : -1); }
+  };
+  const onClick = (e) => {
+    if (swiped.current || opening != null) return;
+    const i = pick(e);
+    if (i != null) open(i);
   };
 
   const cd = cds[hovered ?? selected];
   const info = albums.find((a) => a.n === cd.n);
 
   return (
-    <main id="main" className="shelf" onPointerDown={onPointerDown} onPointerUp={onPointerUp} data-opening={opening != null || undefined}>
+    <main id="main" className="shelf" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerMove={onPointerMove} onPointerLeave={() => hover(null)} onClick={onClick} data-opening={opening != null || undefined} data-pointing={hovered != null || undefined}>
       <div className="shelf-stage">
         {gl && (
           <ShelfScene
@@ -94,9 +119,7 @@ export default function Shelf({ albums }) {
             opening={opening}
             returning={returning}
             reduced={reduced}
-            onHover={hover}
-            onSelect={setSelected}
-            onOpen={open}
+            pickRef={pickRef}
             onOpened={(i) => openCd(cds[i])}
             onReturned={() => arrived()}
           />
