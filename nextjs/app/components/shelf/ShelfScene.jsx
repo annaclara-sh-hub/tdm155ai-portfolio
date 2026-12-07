@@ -20,6 +20,12 @@ const COVER = 1.2;  // the square paper insert
 const GAP = 0.138;
 const FOV = 30;
 const slotX = (i) => (i - (cds.length - 1) / 2) * GAP;
+// the pulled-out case (hovered, or chosen with the arrows): well clear of the row, lifted, and turned to show its cover
+const PULL_Z = 0.6;
+const PULL_Y = 0.07;
+const PULL_TURN = -0.26;
+const PART = 0.09;
+const LOOK_Y = 0.56; // a little below the middle of the shelf, which leaves a strip at the bottom for the label card // the cases to its right shuffle along to make room for the turn
 const jitter = cds.map((_, i) => {
   const s = Math.sin(i * 12.9898) * 43758.5453;
   const f = s - Math.floor(s);
@@ -129,7 +135,9 @@ function JewelCase({ cd, index, textures, groupRef, onOver, onOut, onClick }) {
       </mesh>
       {/* clear shell, edges a little whiter like real polystyrene */}
       <RoundedBox args={[T, H, D]} radius={0.008} smoothness={2} material={shell} castShadow />
-      <lineSegments geometry={edges}>
+      {/* not pickable: three.js tests lines with a 1-unit tolerance, so a pulled-out case would grab the pointer
+          from across the shelf */}
+      <lineSegments geometry={edges} raycast={() => null}>
         <lineBasicMaterial color="#ffffff" transparent opacity={0.28} />
       </lineSegments>
       {/* hinge bar along the spine */}
@@ -198,14 +206,14 @@ function Director({ selected, hovered, opening, returning, reduced, refs, onOpen
   const { camera, size } = useThree();
   const mode = useRef(returning != null ? "returning" : "browse");
   const base = useRef(new THREE.Vector3(0, 0.7, 4.2));
-  const lookY = useRef(0.62);
+  const lookY = useRef(LOOK_Y);
   const aspect = size.width / size.height;
   const aspectRef = useRef(aspect);
   aspectRef.current = aspect;
 
   // portrait screens: back the camera off a little so a few spines are visible either side
   useEffect(() => {
-    base.current.set(0, 0.7, aspect < 0.8 ? 4.6 : aspect < 1.2 ? 4.6 : 4.2);
+    base.current.set(0, 0.7, aspect < 1.2 ? 4.6 : 4.35);
   }, [aspect]);
 
   // the open sequence
@@ -246,10 +254,10 @@ function Director({ selected, hovered, opening, returning, reduced, refs, onOpen
     onReturned();
     const tl = gsap.timeline({ delay: 0.15, onComplete: () => { mode.current = "browse"; } });
     tl.to(camera.position, { z: base.current.z, y: base.current.y, x: Math.abs(slotX(i)) > 0 && aspect < 1.2 ? slotX(i) : 0, duration: 1.0, ease: "power2.out" })
-      .to(lookY, { current: 0.62, duration: 1.0, ease: "power2.out" }, 0)
+      .to(lookY, { current: LOOK_Y, duration: 1.0, ease: "power2.out" }, 0)
       .to(g.rotation, { y: jitter[i].ry, duration: 0.9, ease: "power2.inOut" }, 0.2)
-      .to(g.position, { x: slotX(i), y: H / 2 + 0.03, z: 0.95, duration: 0.7, ease: "power3.inOut" }, 0.7)
-      .to(g.position, { z: 0.22, duration: 0.45, ease: "power2.out" }, 1.35);
+      .to(g.position, { x: slotX(i), y: H / 2 + PULL_Y, z: 0.95, duration: 0.7, ease: "power3.inOut" }, 0.7)
+      .to(g.position, { z: PULL_Z, duration: 0.45, ease: "power2.out" }, 1.35);
     if (process.env.NODE_ENV !== "production") window.__cdTimeline = tl;
     return () => tl.kill();
   }, [returning, ready]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -259,13 +267,14 @@ function Director({ selected, hovered, opening, returning, reduced, refs, onOpen
     if (mode.current === "browse") {
       refs.current.forEach((g, i) => {
         if (!g) return;
-        const sel = i === selected, hov = i === hovered;
-        const tz = sel ? 0.22 : hov ? 0.08 : jitter[i].z;
-        const ty = H / 2 + (sel ? 0.03 + Math.sin(state.clock.elapsedTime * 1.6) * 0.006 : 0);
-        g.position.x += (slotX(i) - g.position.x) * k;
+        const sel = i === selected;
+        const tz = sel ? PULL_Z : jitter[i].z;
+        const ty = H / 2 + (sel ? PULL_Y + Math.sin(state.clock.elapsedTime * 1.6) * 0.01 : 0);
+        const tx = slotX(i) + (selected != null && i > selected ? PART : 0);
+        g.position.x += (tx - g.position.x) * k;
         g.position.y += (ty - g.position.y) * k;
         g.position.z += (tz - g.position.z) * k;
-        g.rotation.y += ((sel ? 0.0 : jitter[i].ry) - g.rotation.y) * k;
+        g.rotation.y += ((sel ? PULL_TURN : jitter[i].ry) - g.rotation.y) * k;
         g.rotation.z += ((sel ? 0 : jitter[i].rz) - g.rotation.z) * k;
       });
       // follow the selection on narrow screens
@@ -274,7 +283,7 @@ function Director({ selected, hovered, opening, returning, reduced, refs, onOpen
       camera.position.x += (follow - camera.position.x) * k * 0.6;
       camera.position.y += (base.current.y - camera.position.y) * k;
       camera.position.z += (base.current.z - camera.position.z) * k;
-      lookY.current += (0.62 - lookY.current) * k;
+      lookY.current += (LOOK_Y - lookY.current) * k;
     }
     camera.lookAt(mode.current === "browse" ? camera.position.x * 0.85 : camera.position.x, lookY.current, 0);
   });
@@ -292,7 +301,7 @@ export default function ShelfScene({ selected, hovered, opening, returning, redu
     <Canvas
       shadows
       dpr={[1, 1.75]}
-      camera={{ position: [0, 0.7, 4.2], fov: FOV, near: 0.05, far: 30 }}
+      camera={{ position: [0, 0.7, 4.35], fov: FOV, near: 0.05, far: 30 }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
       onPointerMissed={() => onHover(null)}
       aria-hidden="true"

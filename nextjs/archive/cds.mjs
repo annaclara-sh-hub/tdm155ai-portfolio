@@ -11,6 +11,9 @@
 //
 //   soundtrack.src   an audio file you have the rights to (mp3/m4a/ogg). While it's null, the CD plays an
 //                    original loop generated in the browser (see app/components/shell/audio.js).
+//                    e.g. soundtrack: { src: "/audio/week-4.mp3", start: 62, title: "Boogie Wonderland",
+//                    composer: "Earth, Wind & Fire", status: "real" }. Only the first 10 seconds play, from
+//                    `start` (seconds into the file, default 0).
 //   cover.src        a square image for the front cover. While it's null, the cover is drawn on a canvas.
 
 const P = "placeholder";

@@ -12,6 +12,8 @@
 const MUTE_KEY = "cd-archive-muted";
 const VOLUME_KEY = "cd-archive-volume";
 const FADE = 1.6;
+const PREVIEW = 10; // each soundtrack plays for its first ten seconds, fading out over the last OUTRO
+const OUTRO = 1.5;
 
 const hz = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
 
@@ -297,7 +299,14 @@ class Engine {
     if (!this.ctx) return this.emit();
     if (this.track?.n === cd.n) return;
     this.stop(FADE);
-    this.track = cd.soundtrack?.src ? this.fileTrack(cd) : this.loopTrack(cd);
+    const track = cd.soundtrack?.src ? this.fileTrack(cd) : this.loopTrack(cd);
+    track.length = PREVIEW;
+    track.timer = setTimeout(() => {
+      if (this.track !== track) return;
+      this.wanted = null;
+      this.stop(OUTRO);
+    }, (PREVIEW - OUTRO) * 1000);
+    this.track = track;
     this.emit();
   }
 
@@ -314,6 +323,7 @@ class Engine {
   stop(fade = FADE) {
     const old = this.track;
     this.track = null;
+    if (old) clearTimeout(old.timer);
     if (old && this.ctx) {
       const now = this.ctx.currentTime;
       old.gain.gain.cancelScheduledValues(now);
@@ -346,7 +356,6 @@ class Engine {
 
   elapsed() {
     if (!this.track || !this.ctx) return 0;
-    if (this.track.element) return this.track.element.currentTime;
     return this.ctx.currentTime - this.track.startedAt;
   }
 
@@ -362,7 +371,7 @@ class Engine {
   fileTrack(cd) {
     const gain = this.makeGain();
     const element = new Audio(cd.soundtrack.src);
-    element.loop = true;
+    if (cd.soundtrack.start) element.currentTime = cd.soundtrack.start; // start: seconds into the song
     element.crossOrigin = "anonymous";
     const source = this.ctx.createMediaElementSource(element);
     source.connect(gain);

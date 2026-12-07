@@ -49,6 +49,13 @@ export default function Shelf({ albums }) {
     if (!gl) openCd(cds[i]);
   }, [opening, gl, openCd]);
 
+  // hovering a case pulls it out exactly like the arrow keys do
+  const hover = useCallback((i) => {
+    if (opening != null) return;
+    setHovered(i);
+    if (i != null) setSelected(i);
+  }, [opening]);
+
   const move = useCallback((d) => setSelected((s) => Math.min(cds.length - 1, Math.max(0, s + d))), []);
 
   useEffect(() => {
@@ -87,7 +94,7 @@ export default function Shelf({ albums }) {
             opening={opening}
             returning={returning}
             reduced={reduced}
-            onHover={setHovered}
+            onHover={hover}
             onSelect={setSelected}
             onOpen={open}
             onOpened={(i) => openCd(cds[i])}
@@ -131,7 +138,7 @@ export default function Shelf({ albums }) {
             const a = albums.find((x) => x.n === c.n);
             return (
               <li key={c.n}>
-                <button type="button" onFocus={() => setSelected(i)} onMouseEnter={() => setHovered(i)} onMouseLeave={() => setHovered(null)} onClick={() => open(i)} aria-current={i === selected || undefined} style={{ "--c": c.color }}>
+                <button type="button" onFocus={() => setSelected(i)} onMouseEnter={() => hover(i)} onMouseLeave={() => hover(null)} onClick={() => open(i)} aria-current={i === selected || undefined} style={{ "--c": c.color }}>
                   <span className="idx-n">{cdNumber(c.n)}</span>
                   <span className="idx-t">{c.album}</span>
                   <span className="sr-only">: week {c.n}, {a?.headline}</span>
