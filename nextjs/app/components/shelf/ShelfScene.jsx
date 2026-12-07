@@ -105,7 +105,7 @@ function JewelCase({ cd, index, textures, groupRef, onOver, onOut, onClick }) {
       rotation={[0, jitter[index].ry, jitter[index].rz]}
       onPointerOver={(e) => { e.stopPropagation(); onOver(index); }}
       onPointerOut={(e) => { e.stopPropagation(); onOut(index); }}
-      onClick={(e) => { e.stopPropagation(); onClick(index); }}
+      onClick={(e) => { e.stopPropagation(); if (e.delta > 12) return; /* a swipe, not a tap */ onClick(index); }}
     >
       {/* paper spine, behind the clear hinge */}
       <mesh position={[0, 0, D / 2 - 0.006]}>
