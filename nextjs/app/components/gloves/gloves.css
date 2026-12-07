@@ -1,0 +1,47 @@
+/* The gloves page. Everything is scoped to .gl and carries its own colours, so the same folder can sit inside
+   another site (the portfolio's CD 10) without borrowing or leaking styles. */
+
+.gl { --paper: #121412; --ink: #ecece6; --muted: #a0a49a; --line: #2c2f2b; --accent: #ff6b57; --accent-ink: #1f0703; --wash: #1a1c19; --code: #1a1c19; --ok: #7fc787; --error: #ff8a80; --gutter: clamp(18px, 4vw, 64px);
+  color: var(--ink); font-family: "Inter Variable", Inter, system-ui, sans-serif; }
+.gl *, .gl *::before, .gl *::after { box-sizing: border-box; }
+.gl.cv-page { padding: 28px var(--gutter) 80px; }
+.gl.gl-embedded { padding: 0; }
+.gl .eyebrow { margin: 0; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.gl .cv-head h1 { margin: 10px 0 0; font-size: clamp(34px, 5vw, 64px); font-weight: 800; letter-spacing: -.05em; line-height: 1.05; }
+.gl .cv-lede { max-width: 860px; margin: 16px 0 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.gl a { color: var(--accent); }
+.gl code { padding: .08em .35em; border: 1px solid var(--line); border-radius: 4px; background: var(--code); font-family: ui-monospace, monospace; font-size: .88em; color: var(--ink); }
+.gl .gl-howto { max-width: 860px; margin: 16px 0 0; padding-left: 12px; border-left: 3px solid var(--accent); color: var(--ink); font-size: 15px; line-height: 1.55; }
+
+.gl .cv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 20px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--wash); font-size: 14px; }
+.gl .cv-bar label { display: flex; align-items: center; gap: 8px; }
+.gl .cv-bar label > span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.gl .cv-bar select { max-width: 280px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; }
+.gl .cv-bar button { padding: 8px 14px; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.gl .cv-bar button.cv-quiet { background: transparent; color: var(--ink); border-color: var(--line); }
+.gl .cv-bar button:disabled { opacity: .5; cursor: default; }
+.gl .cv-check { color: var(--ink); }
+
+.gl .cv-status { display: flex; flex-wrap: wrap; gap: 6px 18px; min-height: 20px; margin: 12px 0; font-size: 13px; }
+.gl .cv-status .is-muted { color: var(--muted); }
+.gl .cv-status .is-ok { color: var(--ok); }
+.gl .cv-status .is-error { color: var(--error); }
+
+.gl .cv-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+@media (max-width: 900px) { .gl .cv-grid { grid-template-columns: 1fr; } }
+.gl .cv-stagebox { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 74vh; overflow: hidden; border-radius: 10px; background: #000; }
+.gl .cv-stagebox video, .gl .cv-stagebox canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.gl .cv-stagebox.is-mirrored video { transform: scaleX(-1); }
+
+.gl .cv-side { display: flex; flex-direction: column; gap: 18px; }
+.gl .cv-readout { margin: 8px 0 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.gl .cv-readout div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.gl .cv-readout dt { color: var(--muted); }
+.gl .cv-readout dd { margin: 0; font-family: ui-monospace, monospace; }
+.gl .cv-readout .is-hot dd, .gl .cv-readout .is-hot dt { color: var(--accent); font-weight: 700; }
+.gl .cv-meter { height: 14px; margin-top: 8px; border-radius: 7px; background: var(--line); overflow: hidden; }
+.gl .cv-meter span { display: block; height: 100%; background: var(--accent); }
+.gl .cv-log ol { margin: 8px 0 0; padding: 0; list-style: none; }
+.gl .cv-log li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.gl .cv-log li span { display: block; color: var(--muted); font-size: 12px; }
+.gl .cv-muted { color: var(--muted); font-size: 14px; }

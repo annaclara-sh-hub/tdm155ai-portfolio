@@ -4,6 +4,7 @@ import Taught from "../week/Taught.jsx";
 import Reveal from "../week/Reveal.jsx";
 import { Slot } from "../week/Placeholder.jsx";
 import W10Synth from "./W10Synth.jsx";
+import W10Gloves from "./W10Gloves.jsx";
 import { body, bullets, intro, paragraphs, plainText, section, sections, tables } from "../../../lib/sections.mjs";
 
 // Where on the drawn hand each row of the gesture tables points. Matched on the row's own "Move" text;
@@ -135,8 +136,13 @@ export default function Week10({ cd, readme, docs, page }) {
 
       <section className="w10-demo" aria-labelledby="w10-demo-h">
         <p className="w10-tag">Try it</p>
-        <h2 id="w10-demo-h">Play the right hand</h2>
-        <W10Synth pitchLabel={pitchRow ? plainText(pitchRow[1]) : null} filterLabel={filterRow ? plainText(filterRow[1]) : null} />
+        <h2 id="w10-demo-h">Play the gloves</h2>
+        <p className="w10-demo-lede">The real app, running here with your camera: the same code as the musical-gloves repo.</p>
+        <W10Gloves />
+        <details className="w10-assign w10-nocam">
+          <summary>No camera? Play the right hand with the mouse</summary>
+          <W10Synth pitchLabel={pitchRow ? plainText(pitchRow[1]) : null} filterLabel={filterRow ? plainText(filterRow[1]) : null} />
+        </details>
       </section>
 
       <section className="w10-video" aria-labelledby="w10-video-h">
