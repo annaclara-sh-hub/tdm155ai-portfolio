@@ -2,8 +2,8 @@ import { readGroups } from "../lib/content.mjs";
 import { cds } from "../archive/cds.mjs";
 import Shelf from "./components/shelf/Shelf.jsx";
 
-// Read the Markdown on each request so new pages appear on refresh.
-export const dynamic = "force-dynamic";
+// Prerendered at build time (see app/[group]/[[...slug]]/page.jsx): going back to the shelf doesn't wait on the
+// server. `next dev` still reads the Markdown on every request.
 
 // The landing page: twelve records on a shelf. The words on the shelf card come from each week's README.
 export default async function Home() {

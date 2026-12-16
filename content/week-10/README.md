@@ -15,7 +15,3 @@ At home: the standing routine. At least thirty minutes continuing one of the cla
 ## What I did
 
 I started [musical gloves](musical-gloves.md): Imogen Heap's Mi.Mu gloves without the gloves. MediaPipe reads both hands from the laptop camera. The right hand plays a synth and the left hand shapes your voice, and hand shapes work as switches. It works, but it's a first version and needs improving.
-
-## What it taught me about media or AI
-
-*To fill in.*

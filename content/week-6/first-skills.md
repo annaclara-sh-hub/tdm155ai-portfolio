@@ -25,7 +25,3 @@ I committed it and **pushed it to the class repo** as the branch `md-to-docx-ski
 Its page says to download only what you have the right to use. This was the first version of the [youtube-to-mp3](youtube-to-mp3.md) skill the music video chain starts with. On October 28 I rewrote it as a personal skill in `~/.claude/skills/`, together with [beat-lyric-map](beat-lyric-map.md) and [lipsync-sync](lipsync-sync.md).
 
 **Where they live:** `~/AI/tdm155ai-week-6/.agents/skills/md-to-docx/` (pushed) and `.agents/skills/yt-to-mp3/` (not committed), with their pages in `nextjs/content/skills/`.
-
-## What it taught me about media or AI
-
-*To fill in.*

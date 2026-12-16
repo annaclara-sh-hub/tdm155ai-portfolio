@@ -20,10 +20,10 @@ The last class was December 2 (the course's repo for it is called week 13, becau
 
 ## What I did
 
-My final project is [HumanTest](humantest.md), an in-person installation. A visitor walks in and is interrogated. A camera reads their face while a voice asks questions meant to decide whether they are human or AI, and on a screen they watch their own face being analyzed. The "test for humanity" turns out to be a test of conformity.
+My final project is [HumanTest](humantest.md), an in-person installation. A visitor walks in and is interrogated. A camera reads their face while a voice asks questions meant to decide whether they are human or AI, and on a screen they watch their own face being analyzed. At the end the room's lights turn green or red. I showed it at the shareout on December 9. The "test for humanity" turns out to be a test of conformity, and the closing line asks whose voice the test was using.
 
 This portfolio is the other half of the hand-in.
 
 ## What it taught me about media or AI
 
-*To fill in.*
+Tests for "humanness" measure conformity to whatever norms the test's designers hold, and real systems such as AI job interviews and lie detection use the same logic. Technology has no agency of its own: people design it with a goal, so it is never neutral. As agentic AI grows, deciding what counts as aligned with humanity is a human question. The full version is on [the HumanTest page](humantest.md).

@@ -4,7 +4,7 @@
 // media files are. Every media slot has a `status`:
 //
 //   "real"         a file that documents the work (it exists in nextjs/public/)
-//   "placeholder"  nothing real yet. The site draws a hatched, labelled panel instead, never a fake image.
+//   "placeholder"  nothing real yet. The site renders nothing for it, never a fake image.
 //   "generated"    drawn by the site itself (covers, placeholder music), not documentation of the work
 //
 // To swap something in: put the file under nextjs/public/, set `src` to its path and `status` to "real".
@@ -27,9 +27,7 @@ export const cds = [
     palette: { bg: "#FFF6E3", ink: "#1B2A6B", accent: "#2F5BFF", accent2: "#FF8FB1", paper: "#FFFDF6", glow: "#FFD25A" },
     soundtrack: { src: "/audio/week-1.mp3", title: "The Moment", composer: "Tame Impala", status: "real" },
     cover: { src: null, status: "generated" },
-    assets: {
-      classExperiment: { src: null, status: P, alt: "The class's in-class experiment: twelve models given \"an artist\" and \"a performer\". Not my work, shown as context. Add images only if the class shares them." },
-    },
+    assets: {},
   },
   {
     n: 2, week: "week-2", date: "Sep 16", era: "Discovery",
@@ -40,7 +38,6 @@ export const cds = [
     cover: { src: null, status: "generated" },
     assets: {
       // The real game uses roster photos that stay off git (nextjs/public/game/faces/). The showcase never loads them.
-      gameScreens: { src: null, status: P, alt: "Screenshots of Thayer 3 Faces with the faces blurred. The mockups below use drawn silhouettes instead of the roster photos." },
     },
   },
   {
@@ -51,12 +48,16 @@ export const cds = [
     soundtrack: { src: "/audio/week-3.mp3", title: "The First Taste", composer: "Fiona Apple", status: "real" },
     cover: { src: null, status: "generated" },
     assets: {
-      stillA: { src: null, status: P, alt: "Shot A: the first of the two contrasting shots" },
-      stillB: { src: null, status: P, alt: "Shot B: the second shot, in contrast" },
-      reference: { src: null, status: P, alt: "The frame I was recreating (if the light challenge)" },
-      setup: { src: null, status: P, alt: "Photo of the lighting or camera setup" },
-      tutorialA: { src: null, status: P, alt: "Tutorial or scene 1 (video)" },
-      tutorialB: { src: null, status: P, alt: "Tutorial or scene 2 (video)" },
+      reference: { src: "/media/week-3/reference.jpg", status: "real", alt: "The reference still: a woman with her eyes closed, warm light falling across her face" },
+      unedited: { src: "/media/week-3/unedited.jpg", status: "real", alt: "My shot straight out of the camera, in my dorm under red and purple LEDs" },
+      process: { src: "/media/week-3/process.jpg", status: "real", alt: "Friends holding a red sheet and a phone light toward my face to shape the light" },
+      final: { src: "/media/week-3/final.jpg", status: "real", alt: "The finished shot, graded cool and desaturated to match the reference" },
+      class1: { src: "/media/week-3/class-1.jpg", status: "real", alt: "In-class lighting activity: a classmate lit with colored light, portrait 1 of 6" },
+      class2: { src: "/media/week-3/class-2.jpg", status: "real", alt: "In-class lighting activity: a classmate lit with colored light, portrait 2 of 6" },
+      class3: { src: "/media/week-3/class-3.jpg", status: "real", alt: "In-class lighting activity: a classmate lit with colored light, portrait 3 of 6" },
+      class4: { src: "/media/week-3/class-4.jpg", status: "real", alt: "In-class lighting activity: a classmate lit with colored light, portrait 4 of 6" },
+      class5: { src: "/media/week-3/class-5.jpg", status: "real", alt: "In-class lighting activity: a classmate lit with colored light, portrait 5 of 6" },
+      class6: { src: "/media/week-3/class-6.jpg", status: "real", alt: "In-class lighting activity: a classmate lit with colored light, portrait 6 of 6" },
     },
   },
   {
@@ -64,7 +65,7 @@ export const cds = [
     album: "Boogie Wonderland", artist: "Memes and an inspiration board",
     color: "#E6A6B7",
     palette: { bg: "#1A0B24", ink: "#FFE9F3", accent: "#FF4FA3", accent2: "#FF9A1F", paper: "#2A1238", glow: "#C77DFF" },
-    soundtrack: { src: "/audio/week-4.mp3", title: "Rock the Casbah", composer: "The Clash", status: "real" },
+    soundtrack: { src: "/audio/week-4.mp3", title: "Boogie Wonderland", composer: "Earth, Wind & Fire", status: "real" },
     cover: { src: null, status: "generated" },
     assets: {},
   },
@@ -73,11 +74,13 @@ export const cds = [
     album: "Behind the Green Screen", artist: "Research",
     color: "#6A9C82",
     palette: { bg: "#EDEAE0", ink: "#1E2B26", accent: "#22B04B", accent2: "#A88BC7", paper: "#FAF7EE", glow: "#3CDB6C" },
-    soundtrack: { src: "/audio/week-5.mp3", title: "Palco", composer: "Gilberto Gil", status: "real" },
+    soundtrack: { src: "/audio/week-5.mp3", title: "Descobridor dos Sete Mares", composer: "Tim Maia", status: "real" },
     cover: { src: null, status: "generated" },
     assets: {
-      greenScreenVideo: { src: null, status: P, alt: "The green screen session, probably as a funny edit. The videos are still to come." },
-      studioPhotos: { src: null, status: P, alt: "Photos from the studio session" },
+      greenScreenDance: { src: "/media/week-5/dancing-green-screen.gif", status: "real", alt: "Two of us dancing in front of the studio green screen" },
+      flying1: { src: "/media/week-5/flying-1.jpg", status: "real", alt: "Flying attempt 1: a friend in a green bodysuit lifts me while another friend watches" },
+      flying2: { src: "/media/week-5/flying-2.jpg", status: "real", alt: "Flying attempt 2: I lie back across the friend in the green bodysuit, one arm up" },
+      flying3: { src: "/media/week-5/flying-3.jpg", status: "real", alt: "Flying attempt 3: the friend in the green bodysuit holds me up, arms out like flying" },
     },
   },
   {
@@ -87,9 +90,7 @@ export const cds = [
     palette: { bg: "#1D2350", ink: "#EEF0FF", accent: "#E9FF4A", accent2: "#FF9ECF", paper: "#262E66", glow: "#B3A0D7" },
     soundtrack: { src: "/audio/week-6.mp3", title: "I Wish", composer: "Skee-Lo", status: "real" },
     cover: { src: null, status: "generated" },
-    assets: {
-      filterBeforeAfter: { src: null, status: P, alt: "A frame of my own footage before and after the Boogie filter" },
-    },
+    assets: {},
   },
   {
     n: 7, week: "week-7", date: "Oct 21", era: "Creative production",
@@ -99,8 +100,6 @@ export const cds = [
     soundtrack: { src: "/audio/week-7.mp3", title: "Beautiful", composer: "Snoop Dogg ft. Pharrell", status: "real" },
     cover: { src: null, status: "generated" },
     assets: {
-      laptopTest: { src: null, status: P, alt: "The laptop test video: one of us \"held\" on a laptop screen. It looked really bad." },
-      faceTime: { src: null, status: P, alt: "A screenshot from the FaceTime planning call (choreography and costumes)" },
       vsSections: { src: "/media/week-7/video-studio/sections.jpg", status: "real", alt: "Video Studio, song sections (Nov 7)" },
       vsTimeline: { src: "/media/week-7/video-studio/timeline.jpg", status: "real", alt: "Video Studio, a section's timeline (Nov 7)" },
       vsLook: { src: "/media/week-7/video-studio/look.jpg", status: "real", alt: "Video Studio, one shot's settings (Nov 7)" },
@@ -114,15 +113,9 @@ export const cds = [
     album: "Off the Record", artist: "Finishing the music video",
     color: "#8E9DBD",
     palette: { bg: "#0F1630", ink: "#F4E9DA", accent: "#E8A0B4", accent2: "#8C2F3F", paper: "#F4E9DA", glow: "#8E9DBD" },
-    soundtrack: { src: "/audio/week-8.mp3", title: "Boogie Wonderland", composer: "Earth, Wind & Fire", status: "real" },
+    soundtrack: { src: "/audio/week-8.mp3", title: "Rock the Casbah", composer: "The Clash", status: "real" },
     cover: { src: null, status: "generated" },
-    assets: {
-      finishedVideo: { src: null, status: P, alt: "Boogie Wonderland, the finished cut (4:20). In the context repository's media release; content/week-8/reflection.md still says PASTE_VIDEO_ID." },
-      reflectionVideo: { src: null, status: P, alt: "The six-minute reflection video" },
-      episode1: { src: null, status: P, alt: "Interview episode 1, not recorded yet" },
-      episode2: { src: null, status: P, alt: "Interview episode 2, not recorded yet" },
-      episode3: { src: null, status: P, alt: "Interview episode 3, not recorded yet" },
-    },
+    assets: {},
   },
   {
     n: 9, week: "week-9", date: "Nov 4", era: "Systems and interaction",
@@ -141,7 +134,8 @@ export const cds = [
     soundtrack: { src: "/audio/week-10.mp3", title: "8 (circle)", composer: "Bon Iver", status: "real" },
     cover: { src: null, status: "generated" },
     assets: {
-      glovesVideo: { src: null, status: P, alt: "A video of the musical gloves being played. There isn't one yet: the gloves are a first version." },
+      imogen: { src: "/media/week-10/imogen-heap-mimu.jpg", status: "real", alt: "Imogen Heap wearing the Mi.Mu gloves in her studio, from Dezeen's film about them" },
+      mine: { src: "/media/week-10/my-gloves.jpg", status: "real", alt: "My version on the laptop: the camera tracks my right hand, and the note column on the right lights up B flat 4" },
     },
   },
   {
@@ -151,10 +145,7 @@ export const cds = [
     palette: { bg: "#140B3A", ink: "#FFF7D6", accent: "#FFD400", accent2: "#E8283C", paper: "#1F1458", glow: "#2E5BFF" },
     soundtrack: { src: "/audio/week-11.mp3", title: "Too Cool to Be Careless", composer: "PAWSA", status: "real" },
     cover: { src: null, status: "generated" },
-    assets: {
-      alarmMock: { src: null, status: P, alt: "Photos or video of the NFC alarm. It's a concept: not built yet." },
-      walkthrough: { src: null, status: P, alt: "The short video talking through Pitch Snake" },
-    },
+    assets: {},
   },
   {
     n: 12, week: "week-12", date: "Dec 2 – Dec 14", era: "Synthesis",
@@ -163,10 +154,7 @@ export const cds = [
     palette: { bg: "#F4EEE4", ink: "#140F10", accent: "#6E1424", accent2: "#00E0FF", paper: "#FBF8F2", glow: "#D6B6A5" },
     soundtrack: { src: "/audio/week-12.mp3", title: "Human Behaviour", composer: "Björk", status: "real" },
     cover: { src: null, status: "generated" },
-    assets: {
-      installationDoc: { src: null, status: P, alt: "Documentation of HumanTest in the Learning Lab green screen room" },
-      observerView: { src: null, status: P, alt: "The /observer split screen from the skeleton app" },
-    },
+    assets: {},
   },
 ];
 

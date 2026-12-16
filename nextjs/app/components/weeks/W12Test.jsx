@@ -62,7 +62,7 @@ export default function W12Test() {
   return (
     <div className="w12-test">
       <p className="w12-test-flag">FICTIONAL DEMO</p>
-      <div className="w12-test-paper">
+      <div className="w12-test-paper" data-v={verdict || undefined}>
         <p className="w12-test-head">ARE YOU HUMAN?</p>
 
         {step === -1 && (

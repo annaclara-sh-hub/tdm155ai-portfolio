@@ -5,8 +5,16 @@ import WeekShell from "../../components/week/WeekShell.jsx";
 import LinerNotes from "../../components/week/LinerNotes.jsx";
 import { layouts } from "../../components/weeks/index.js";
 
-// Read the Markdown on each request so edits and new files appear on refresh.
-export const dynamic = "force-dynamic";
+// Prerendered at build time, so the client can prefetch a CD's page in full while the visitor is on the shelf and
+// the opening animation never waits on a server round trip (a dynamic page can't be prefetched; each click used to
+// wait 0.5–2.5 s for a fresh render). `next dev` still renders on every request, so Markdown edits show on refresh
+// there; a production build picks them up when it is rebuilt.
+export async function generateStaticParams() {
+  const groups = await readGroups();
+  return groups
+    .filter((group) => cdByWeek(group.key))
+    .flatMap((group) => [{ group: group.key, slug: [] }, ...group.docs.map((doc) => ({ group: group.key, slug: [doc.slug] }))]);
+}
 
 async function find(params) {
   const { group: key, slug = [] } = await params;

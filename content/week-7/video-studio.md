@@ -35,8 +35,6 @@ These are from November 7, after the app had grown into the editor I cut the vid
 
 ![What Claude did with the fill, and its questions back to me](/media/week-7/video-studio/fillresult.jpg)
 
-*To add:* a screenshot of the sync board.
-
 ## The song map it starts from
 
 The timeline starts from the [beat-lyric-map](../week-6/beat-lyric-map.md) of the song: about 131.8 BPM, 4 beats a bar, 158 bars, 4:48.67 long. The sections are the map's first guess, lettered by how alike they sound. In the app I then re-cut and renamed them by hand. (From `03-song-map/beat-map.md` in the [context repository](https://github.com/annaclara-sh-hub/boogie-wonderland-music-video).)
@@ -62,7 +60,3 @@ The timeline starts from the [beat-lyric-map](../week-6/beat-lyric-map.md) of th
 | N | 4:19.71 | 143 | 8 |
 | O | 4:34.13 | 151 | 4 |
 | P | 4:41.39 | 155 | 4 |
-
-## What it taught me about media or AI
-
-*To fill in.*

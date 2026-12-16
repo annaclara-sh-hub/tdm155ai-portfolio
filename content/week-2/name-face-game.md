@@ -32,7 +32,3 @@ The first plan was to build this from the 152 people in my [week 1 transcription
 ## Privacy
 
 The photos are my floormates' and come from an internal Harvard roster. They stay on this computer (`nextjs/public/game/faces/` is kept out of git). Leave them out of anything shared, including the context repository, unless everyone has agreed.
-
-## What it taught me about media or AI
-
-*To fill in.*

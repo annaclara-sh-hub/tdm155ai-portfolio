@@ -52,11 +52,12 @@
 .w03-frame { display: grid; gap: 6px; }
 .w03-edge { display: flex; justify-content: space-between; gap: 8px; margin: 0; font: 600 10px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #ff9a3c; }
 .w03-slot { --ph-ink: #F3E6CF; --ph-bg: #17110D; aspect-ratio: 3 / 2; min-height: 0; background-color: #2a1d16; box-shadow: inset 0 0 40px #e8a64a33; }
-.w03-slot.placeholder { aspect-ratio: auto; min-height: 190px; }
-.w03-slotname { margin: 0; font: 500 11px/1.3 var(--f-mono); opacity: .6; }
-.w03-slotname code { color: var(--w03-amber); }
-@media (max-width: 900px) { .w03-frames { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .w03-frames { grid-template-columns: 1fr; } }
+.w03-slot { display: block; width: 100%; object-fit: cover; }
+.w03-frames-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.w03-frames-4 .w03-slot { aspect-ratio: 3 / 4; object-fit: contain; background-color: #0d0907; }
+.w03-sheet-head-2 { margin-top: 56px; }
+@media (max-width: 900px) { .w03-frames, .w03-frames-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .w03-frames, .w03-frames-4 { grid-template-columns: 1fr; } }
 .w03-liner { list-style: none; padding: 0; margin: 26px 0 0; font: 500 14px/1.5 var(--f-mono); }
 .w03-liner a { color: var(--w03-amber); }
 

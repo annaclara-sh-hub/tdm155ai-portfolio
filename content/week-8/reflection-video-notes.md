@@ -50,7 +50,3 @@ Pick two:
 - What I did: the concept, the references, the performance and filming, and every edit decision.
 - What I can do now that I couldn't in September: [one sentence].
 - *End on:* the last few seconds of the video, fading to black.
-
-## What it taught me about media or AI
-
-*To fill in.*

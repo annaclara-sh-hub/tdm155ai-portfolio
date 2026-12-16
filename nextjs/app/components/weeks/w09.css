@@ -147,3 +147,14 @@
 
 .w09-page .taught { margin-bottom: 40px; }
 @media (max-width: 760px) { .w09-page .taught { margin-inline: 16px; } }
+
+/* Season 2: the werewolf extension */
+.w09-wolf { position: relative; max-width: 1100px; margin: 0 auto; padding: 80px clamp(16px, 5vw, 60px); }
+.w09-wolf h2 { margin: 0 0 18px; }
+.w09-wolf-roles { list-style: none; padding: 0; margin: 26px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.w09-wolf-roles li { display: grid; gap: 4px; padding: 16px; border: 1px solid currentColor; border-radius: 6px; background: #ffffff0a; }
+.w09-wolf-roles li[data-bad] { border-color: #e5484d; }
+.w09-wolf-roles b { font-size: 20px; }
+.w09-wolf-roles span { font-size: 14px; opacity: .8; }
+.w09-wolf-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 10px 0 24px; }
+.w09-wolf-cols h3 { margin: 0 0 8px; }

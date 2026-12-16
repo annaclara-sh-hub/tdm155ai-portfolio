@@ -10,7 +10,6 @@ kind: "Skill 1 · get the song"
 >
 > Lives at `~/.claude/skills/youtube-to-mp3/SKILL.md`, with `scripts/yt2audio.py`.
 
-
 Turn a YouTube link into an audio file with `yt-dlp` (it uses `ffmpeg` to convert). Both are installed with Homebrew; if either is missing: `brew install yt-dlp ffmpeg`.
 
 ## Ask (only what you don't already know)
@@ -65,7 +64,3 @@ Then print the path of the file you made (`ls -t ~/Music/lipsync | head -3`) and
 ## A note on rights
 
 This is for songs the user has the right to use: their own recording, a class project under fair use, or a track with a permissive license. Mention once, briefly, that publishing a video using a commercial song outside class (YouTube, TikTok, Instagram) can get it muted or taken down. Don't lecture.
-
-## What it taught me about media or AI
-
-*To fill in.*

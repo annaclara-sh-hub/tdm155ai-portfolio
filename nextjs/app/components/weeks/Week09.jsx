@@ -27,6 +27,8 @@ const find = (text, re) => text.match(re)?.[1] ?? null;
 export default function Week09({ cd, readme, docs, page }) {
   const villa = page["boogie-villa"];
   const log = page["run-log"];
+  const wolf = page["werewolf-villa"];
+  const wolfRoles = wolf ? (tables(section(wolf, "The roles"))[0]?.rows || []).map((r) => r.map(plainText)) : [];
   const castSection = section(villa, "The cast and the rules");
   const cast = (tables(castSection)[0]?.rows || []).map(([player, role]) => {
     const name = plainText(player).replace(/\s*\([^)]*\)\s*$/, "");
@@ -176,6 +178,26 @@ export default function Week09({ cd, readme, docs, page }) {
         </dl>
         <Reveal className="w09-recap"><p className="w09-tag">Episode recap</p><Md doc={villa} source={section(villa, "What happened in the run")} /></Reveal>
       </section>
+
+      {wolf && (
+        <section className="w09-wolf" aria-labelledby="w09-wolf-h">
+          <p className="w09-tag">Season 2 · December</p>
+          <h2 id="w09-wolf-h">{wolf.title}</h2>
+          <Md doc={wolf} source={intro(wolf)} />
+          {wolfRoles.length > 0 && (
+            <ul className="w09-wolf-roles">
+              {wolfRoles.map(([role, count, night]) => (
+                <li key={role} data-bad={/saboteur/i.test(role) || undefined}><b>{role}</b><span>{count}</span><span>{night}</span></li>
+              ))}
+            </ul>
+          )}
+          <div className="w09-wolf-cols">
+            <div><h3>Playing it live</h3><Md doc={wolf} source={section(wolf, "Playing it live")} /></div>
+            <div><h3>The test game</h3><Md doc={wolf} source={section(wolf, "The test game")} /></div>
+          </div>
+          <a className="liner-link" href={wolf.href}>Read the liner notes →</a>
+        </section>
+      )}
 
       <Taught doc={readme} subs={docs} />
     </div>

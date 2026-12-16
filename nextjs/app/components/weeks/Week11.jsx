@@ -2,7 +2,7 @@ import "./w11.css";
 import Md from "../week/Md.jsx";
 import Taught from "../week/Taught.jsx";
 import Reveal from "../week/Reveal.jsx";
-import { Slot } from "../week/Placeholder.jsx";
+import { isReal, Slot } from "../week/Placeholder.jsx";
 import W11Cabinet from "./W11Cabinet.jsx";
 import { bullets, intro, paragraphs, plainText, section } from "../../../lib/sections.mjs";
 
@@ -34,11 +34,7 @@ export default function Week11({ cd, readme, docs, page }) {
   const why = section(snake, "Why this mechanic");
   const mechanics = bullets(why).map(labelled);
   const cardHow = section(alarm, "How the card works");
-  // "*To fill in as I build it:* where…": keep the unfinished flag visible, but render the open questions as Markdown.
   const toBuild = section(alarm, "To build");
-  const toBuildMatch = toBuild.match(/^\*(to fill in[^*]*)\*\s*/i);
-  const toBuildLabel = toBuildMatch?.[1]?.replace(/:\s*$/, "");
-  const toBuildRest = toBuildMatch ? toBuild.slice(toBuildMatch[0].length) : "";
 
   return (
     <div className="w11-page">
@@ -91,10 +87,10 @@ export default function Week11({ cd, readme, docs, page }) {
         )}
 
         <div className="w11-floor-foot">
-          <div className="w11-walk">
+          {isReal(cd.assets.walkthrough) && <div className="w11-walk">
             <h3 className="w11-h3">The walkthrough video</h3>
             <Slot slot={cd.assets.walkthrough} kind="video" className="w11-slot" />
-          </div>
+          </div>}
           <div className="w11-links">
             <Md doc={snake} source={section(snake, "Play it").replace("Open Pitch Snake →", "Open Pitch Snake full screen →")} className="w11-play" />
             <a className="w11-liner" href={snake.href}>Read the liner notes →</a>
@@ -139,13 +135,13 @@ export default function Week11({ cd, readme, docs, page }) {
             <h3 className="w11-h3">How the card works</h3>
             <Md doc={alarm} source={cardHow} />
           </div>
-          <div className="w11-note w11-note-todo">
+          {toBuild && <div className="w11-note w11-note-todo">
             <h3 className="w11-h3">To build</h3>
-            {toBuildLabel ? <><p className="stub w11-stub">{toBuildLabel}</p><Md doc={alarm} source={toBuildRest} /></> : <Md doc={alarm} source={toBuild} />}
-          </div>
-          <div className="w11-note w11-note-media">
+            <Md doc={alarm} source={toBuild} />
+          </div>}
+          {isReal(cd.assets.alarmMock) && <div className="w11-note w11-note-media">
             <Slot slot={cd.assets.alarmMock} kind="image" className="w11-slot" />
-          </div>
+          </div>}
         </div>
         <a className="w11-liner" href={alarm.href}>Read the liner notes →</a>
       </section>

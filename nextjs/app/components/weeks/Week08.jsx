@@ -2,7 +2,7 @@ import "./w08.css";
 import Md from "../week/Md.jsx";
 import Taught from "../week/Taught.jsx";
 import Reveal from "../week/Reveal.jsx";
-import { Slot } from "../week/Placeholder.jsx";
+import { isReal, Slot } from "../week/Placeholder.jsx";
 import { TAUGHT, body, intro, plainText, section, sections } from "../../../lib/sections.mjs";
 
 // CD 08 · OFF THE RECORD. A late-night radio studio: the finished video on the studio monitor, the last week as a
@@ -58,11 +58,11 @@ export default function Week08({ cd, readme, docs, page }) {
         <Reveal className="w08-card" delay={120}><h2 className="w08-label">What I did</h2><Md doc={readme} source={section(readme, "What I did")} /></Reveal>
       </section>
 
-      <section className="w08-section" aria-labelledby="w08-monitor">
+      {isReal(cd.assets.finishedVideo) && <section className="w08-section" aria-labelledby="w08-monitor">
         <p className="w08-kicker">Studio monitor</p>
         <h2 id="w08-monitor" className="w08-h2">The finished piece</h2>
         <div className="w08-monitor"><Slot slot={cd.assets.finishedVideo} kind="video" className="w08-ph" /></div>
-      </section>
+      </section>}
 
       <section className="w08-section w08-logsec" aria-labelledby="w08-log">
         <div className="w08-logsheet">
@@ -120,17 +120,17 @@ export default function Week08({ cd, readme, docs, page }) {
         <p className="w08-kicker">The week after</p>
         <h2 id="w08-tapes" className="w08-h2">Three interviews</h2>
         <Md doc={readme} source={weekAfter} className="w08-prose" />
-        <div className="w08-tapes">
-          {[1, 2, 3].map((n) => (
+        {[1, 2, 3].some((n) => isReal(cd.assets[`episode${n}`])) && <div className="w08-tapes">
+          {[1, 2, 3].filter((n) => isReal(cd.assets[`episode${n}`])).map((n) => (
             <div key={n} className="w08-tape">
               <div className="w08-cassette" aria-hidden="true">
-                <div className="w08-cas-label"><span>Episode {n}</span><span className="w08-stamp">Not recorded</span></div>
+                <div className="w08-cas-label"><span>Episode {n}</span></div>
                 <div className="w08-reels"><i /><i /></div>
               </div>
               <Slot slot={cd.assets[`episode${n}`]} kind="audio" className="w08-ph w08-ph-tape" />
             </div>
           ))}
-        </div>
+        </div>}
       </section>
 
       <section className="w08-section" aria-labelledby="w08-rundown">
@@ -159,10 +159,10 @@ export default function Week08({ cd, readme, docs, page }) {
           <h3 className="w08-label">{refl.title}</h3>
           <Md doc={refl} source={intro(refl)} />
           <div className="w08-written-grid">
-            <div><h4>Planning</h4><Md doc={refl} source={section(refl, "Planning")} /></div>
-            <div><h4>What I can do now that I couldn’t in September</h4>{canDoEmpty ? <span className="stub">Not written yet.</span> : <Md doc={refl} source={canDo} />}</div>
-            <div><h4>What the tools did and what I did</h4><Md doc={refl} source={section(refl, "What the tools did")} /></div>
-            <div className="w08-credits"><h4>Credits</h4><Md doc={refl} source={section(refl, "Credits")} /></div>
+            {section(refl, "Planning") && <div><h4>Planning</h4><Md doc={refl} source={section(refl, "Planning")} /></div>}
+            {!canDoEmpty && <div><h4>What I can do now that I couldn’t in September</h4><Md doc={refl} source={canDo} /></div>}
+            {section(refl, "What the tools did") && <div><h4>What the tools did and what I did</h4><Md doc={refl} source={section(refl, "What the tools did")} /></div>}
+            {section(refl, "Credits") && <div className="w08-credits"><h4>Credits</h4><Md doc={refl} source={section(refl, "Credits")} /></div>}
           </div>
           <a className="w08-more" href={refl.href}>Read the liner notes →</a>
         </div>

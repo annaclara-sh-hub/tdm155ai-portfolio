@@ -42,7 +42,3 @@ The run turned my Unit 2 project into a game about how groups make creative deci
 - To change who the saboteur is, move `role: traitor` to another cast file. The engine checks that there is exactly one.
 
 **Where it lives:** `~/AI/tdm155ai-week-9/systems/boogie-villa/`, with the run log in `runs/boogie-villa/`. It's in my local copy of the class repo and not committed.
-
-## What it taught me about media or AI
-
-*To fill in.*

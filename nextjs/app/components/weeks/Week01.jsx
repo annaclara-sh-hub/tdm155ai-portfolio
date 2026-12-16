@@ -2,7 +2,7 @@ import "./w01.css";
 import Md from "../week/Md.jsx";
 import Taught from "../week/Taught.jsx";
 import Reveal from "../week/Reveal.jsx";
-import Placeholder from "../week/Placeholder.jsx";
+import { isReal, Slot } from "../week/Placeholder.jsx";
 import ScanLab from "./ScanLab.jsx";
 import { body, images, scanBlocks, section, tables } from "../../../lib/sections.mjs";
 
@@ -77,14 +77,14 @@ export default function Week01({ cd, readme, docs, page }) {
         </Reveal>
       </section>
 
-      <aside className="w01-context" aria-labelledby="w01-context-title">
+      {isReal(cd.assets.classExperiment) && <aside className="w01-context" aria-labelledby="w01-context-title">
         <div>
           <p className="w01-kicker">Context · not my work</p>
           <h2 id="w01-context-title">Meanwhile, in class: “an artist”</h2>
           <p>The class activity compared how image models picture “an artist” or “a performer”. It’s here as the room this week happened in. My experiment was the archive above.</p>
         </div>
-        <Placeholder slot={cd.assets.classExperiment} kind="image" className="w01-context-ph" />
-      </aside>
+        <Slot slot={cd.assets.classExperiment} kind="image" className="w01-context-ph" />
+      </aside>}
 
       <Taught doc={readme} subs={docs} />
     </div>

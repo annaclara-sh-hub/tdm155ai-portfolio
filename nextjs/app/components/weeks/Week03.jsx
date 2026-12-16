@@ -2,19 +2,34 @@ import "./w03.css";
 import Md from "../week/Md.jsx";
 import Taught from "../week/Taught.jsx";
 import Reveal from "../week/Reveal.jsx";
-import { Slot } from "../week/Placeholder.jsx";
-import { bullets, isStub, paragraphs, section } from "../../../lib/sections.mjs";
+import { isReal, Slot } from "../week/Placeholder.jsx";
+import { bullets, paragraphs, section } from "../../../lib/sections.mjs";
 
-// CD 03 · NO AI, JUST LIGHT. A cinematographer's desk under an amber lamp. The week hasn't been documented yet,
-// so the contact sheet is all empty frames, each one a labelled slot in archive/cds.mjs waiting for its film.
-const frames = [
-  { key: "stillA", kind: "image", label: "Shot A" },
-  { key: "stillB", kind: "image", label: "Shot B" },
-  { key: "reference", kind: "image", label: "Reference frame" },
-  { key: "setup", kind: "image", label: "The setup" },
-  { key: "tutorialA", kind: "video", label: "Tutorial / scene 1" },
-  { key: "tutorialB", kind: "video", label: "Tutorial / scene 2" },
+// CD 03 · NO AI, JUST LIGHT. A cinematographer's desk under an amber lamp, with the week's photos printed as two contact-sheet strips.
+const atHome = [
+  { key: "reference", label: "Reference" },
+  { key: "unedited", label: "Unedited" },
+  { key: "process", label: "The setup" },
+  { key: "final", label: "Final" },
 ];
+const inClass = [1, 2, 3, 4, 5, 6].map((n) => ({ key: `class${n}`, label: `Portrait ${n}` }));
+
+function Strip({ cd, frames, roll, className = "" }) {
+  return (
+    <div className="w03-sheet">
+      <div className="w03-sprockets" aria-hidden="true" />
+      <ol className={`w03-frames ${className}`}>
+        {frames.filter((f) => isReal(cd.assets[f.key])).map((f, i) => (
+          <li key={f.key} className="w03-frame">
+            <p className="w03-edge"><span>▸ {roll}{String(i + 1).padStart(2, "0")}</span><span>{f.label}</span></p>
+            <Slot slot={cd.assets[f.key]} kind="image" className="w03-slot" />
+          </li>
+        ))}
+      </ol>
+      <div className="w03-sprockets" aria-hidden="true" />
+    </div>
+  );
+}
 
 export default function Week03({ cd, readme, docs }) {
   const assignment = section(readme, "The assignment");
@@ -25,7 +40,6 @@ export default function Week03({ cd, readme, docs }) {
     return m ? { name: m[1].replace(/:$/, ""), text: m[2] } : { name: "", text: b };
   });
   const did = section(readme, "What I did");
-  const unfinished = isStub(did);
 
   return (
     <div className="w03-page">
@@ -38,7 +52,6 @@ export default function Week03({ cd, readme, docs }) {
           <h1 className="w03-title">No AI,<br /><em>just light</em></h1>
           <p className="w03-sub">{readme.data.headline}</p>
           <p className="w03-lede">{readme.description}</p>
-          {unfinished && <p className="w03-status"><span>Undeveloped roll</span> This week isn’t written up yet. Every frame below is an empty slot.</p>}
         </div>
       </header>
 
@@ -59,31 +72,24 @@ export default function Week03({ cd, readme, docs }) {
           {turnIn && <div className="w03-turnin"><Md doc={readme} source={turnIn} /></div>}
         </Reveal>
 
-        <Reveal className="w03-notes" delay={140}>
+        {did && <Reveal className="w03-notes" delay={140}>
           <h2>What I did</h2>
-          <Md doc={readme} source={did} stubLabel="which challenge, the two shots, and what changed between them" />
-        </Reveal>
+          <Md doc={readme} source={did} />
+        </Reveal>}
       </section>
 
       <section className="w03-sheet-wrap" aria-labelledby="w03-sheet-title">
         <div className="w03-sheet-head">
           <p className="w03-kicker">Contact sheet · roll 03</p>
-          <h2 id="w03-sheet-title">Six empty frames</h2>
-          <p>The turn-in was a video. These are the slots for it and for the stills around it. Nothing here is developed yet: each frame is a placeholder to swap for the real file.</p>
+          <h2 id="w03-sheet-title">At home: the light challenge</h2>
+          <p>From the reference frame to the finished shot.</p>
         </div>
-        <div className="w03-sheet">
-          <div className="w03-sprockets" aria-hidden="true" />
-          <ol className="w03-frames">
-            {frames.map((f, i) => (
-              <li key={f.key} className="w03-frame">
-                <p className="w03-edge"><span>▸ {String(i + 1).padStart(2, "0")}A</span><span>{f.label}</span></p>
-                <Slot slot={cd.assets[f.key]} kind={f.kind} className="w03-slot" />
-                <p className="w03-slotname">slot · <code>{f.key}</code></p>
-              </li>
-            ))}
-          </ol>
-          <div className="w03-sprockets" aria-hidden="true" />
+        <Strip cd={cd} frames={atHome} roll="A" className="w03-frames-4" />
+        <div className="w03-sheet-head w03-sheet-head-2">
+          <h2>In class: colored light</h2>
+          <p>The studio lighting activity.</p>
         </div>
+        <Strip cd={cd} frames={inClass} roll="B" />
         {docs.length > 0 && (
           <ul className="w03-liner">
             {docs.map((d) => <li key={d.slug}><a href={d.href}>{d.title} · Read the liner notes →</a></li>)}

@@ -11,7 +11,7 @@ import * as THREE from "three";
 import gsap from "gsap";
 import { cds } from "../../../archive/cds.mjs";
 import { paintCover, paintSpine } from "../covers/paint.js";
-import { OPEN_COVER_FRACTION } from "../shell/stage.js";
+import { OPEN_COVER_FRACTION, settled } from "../shell/stage.js";
 
 // jewel case, in scene units (1 unit ≈ 11 cm)
 const T = 0.1;      // thickness (spine width)
@@ -33,7 +33,20 @@ const jitter = cds.map((_, i) => {
   return { ry: (f - 0.5) * 0.05, rz: (((f * 7) % 1) - 0.5) * 0.012, z: ((f * 3) % 1) * 0.04 };
 });
 
+// The painted canvases are kept for the whole visit: coming back to the shelf remounts the scene, and repainting
+// them (twelve 1024px covers, the wood, a per-pixel noise wall) used to land right on the return animation.
+let woodCanvas = null, wallCanvas = null, casePaint = null, casePainted = null;
+
 function woodTexture() {
+  const c = woodCanvas || (woodCanvas = paintWood());
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 8;
+  return t;
+}
+
+function paintWood() {
   const c = document.createElement("canvas");
   c.width = 2048; c.height = 512;
   const x = c.getContext("2d");
@@ -56,14 +69,17 @@ function woodTexture() {
   k.addColorStop(0, "rgba(30,14,6,0.7)"); k.addColorStop(1, "rgba(30,14,6,0)");
   x.fillStyle = k; x.beginPath(); x.ellipse(1500, 300, 70, 26, 0, 0, 7); x.fill();
   for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(255,230,200,${Math.random() * 0.05})`; x.fillRect(Math.random() * 2048, Math.random() * 512, 40 + Math.random() * 200, 1); }
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.anisotropy = 8;
-  return t;
+  return c;
 }
 
 function wallTexture() {
+  const c = wallCanvas || (wallCanvas = paintWall());
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function paintWall() {
   const c = document.createElement("canvas");
   c.width = 1024; c.height = 1024;
   const x = c.getContext("2d");
@@ -74,26 +90,38 @@ function wallTexture() {
   // faded posters' ghosts and pin holes: a used record-store wall
   x.fillStyle = "rgba(255,220,180,0.05)"; x.fillRect(120, 160, 260, 360); x.fillRect(640, 120, 300, 300);
   x.fillStyle = "rgba(0,0,0,0.5)"; [[130, 170], [370, 170], [650, 130], [930, 130]].forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 3, 0, 7); x.fill(); });
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
+  return c;
 }
 
+function paintCases() {
+  if (!casePaint) {
+    casePaint = Promise.all(cds.map(async (cd) => ({
+      cover: await paintCover(cd, document.createElement("canvas"), 1024),
+      spine: await paintSpine(cd, document.createElement("canvas"), 1250, 100),
+    }))).then((out) => (casePainted = out));
+  }
+  return casePaint;
+}
+
+function caseTextures(painted) {
+  return painted.map((p) => {
+    const cover = new THREE.CanvasTexture(p.cover);
+    const spine = new THREE.CanvasTexture(p.spine);
+    [cover, spine].forEach((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; });
+    spine.center.set(0.5, 0.5);
+    spine.rotation = -Math.PI / 2;
+    return { cover, spine };
+  });
+}
+
+// On a return visit the canvases are already painted, so the cases get their textures on the very first render
+// (no swap from plain to textured materials, which would compile every shader twice).
 function useCaseTextures(onReady) {
-  const [tex, setTex] = useState(null);
+  const [tex, setTex] = useState(() => (casePainted ? caseTextures(casePainted) : null));
   useEffect(() => {
+    if (tex) { onReady?.(); return; }
     let live = true;
-    (async () => {
-      const out = await Promise.all(cds.map(async (cd) => {
-        const cover = new THREE.CanvasTexture(await paintCover(cd, document.createElement("canvas"), 1024));
-        const spine = new THREE.CanvasTexture(await paintSpine(cd, document.createElement("canvas"), 1250, 100));
-        [cover, spine].forEach((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; });
-        spine.center.set(0.5, 0.5);
-        spine.rotation = -Math.PI / 2;
-        return { cover, spine };
-      }));
-      if (live) { setTex(out); onReady?.(); }
-    })();
+    paintCases().then((painted) => { if (live) { setTex(caseTextures(painted)); onReady?.(); } });
     return () => { live = false; };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return tex;
@@ -241,7 +269,20 @@ function Director({ selected, hovered, opening, returning, reduced, refs, onOpen
     return () => tl.kill();
   }, [opening]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // the close sequence (arriving back from a week): start opened, end in the slot
+  // the close sequence (arriving back from a week): start opened, end in the slot. The opened pose is taken at once,
+  // under the waiting flyer; the move back only starts once the scene is warm (textures uploaded, shaders compiled,
+  // frames coming steadily), because its first frames are the heaviest the shelf ever draws.
+  useEffect(() => {
+    if (returning == null || reduced) return;
+    const g = refs.current[returning];
+    if (!g) return;
+    const { caseZ, camZ } = openPose(base.current.z, aspect);
+    g.position.set(0, 0.7, caseZ);
+    g.rotation.set(0, -Math.PI / 2, 0);
+    camera.position.set(0, 0.7, camZ);
+    lookY.current = 0.7;
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     if (returning == null || !ready) return;
     const i = returning;
@@ -292,6 +333,27 @@ function Director({ selected, hovered, opening, returning, reduced, refs, onOpen
   return null;
 }
 
+// Readiness for the return animation: the case textures are in, every material's shader has been compiled off the
+// main thread where the browser allows it (compileAsync), and a few frames in a row have come in on time.
+// When returning, the canvas doesn't draw at all until that compile is done (frameloop "never"), so the first frame
+// doesn't stall on shader linking.
+function Warmup({ textures, onCompiled, onWarm }) {
+  const { gl, scene, camera } = useThree();
+  useEffect(() => {
+    if (!textures) return;
+    let live = true;
+    (async () => {
+      try { await gl.compileAsync(scene, camera); } catch { /* compile on first draw instead */ }
+      if (!live) return;
+      onCompiled();
+      await settled({ calm: 4, max: 1500 });
+      if (live) onWarm();
+    })();
+    return () => { live = false; };
+  }, [textures]); // eslint-disable-line react-hooks/exhaustive-deps
+  return null;
+}
+
 // Which case is under the pointer. Worked out from where the pointer meets the plane of the spines, not by hitting
 // the 3D cases: a pulled-out case is turned and sticks out over its neighbours, and would keep the pointer after it
 // had visibly moved on.
@@ -322,7 +384,8 @@ export default function ShelfScene({ selected, hovered, opening, returning, redu
   const selectedRef = useRef(selected);
   selectedRef.current = selected;
   const [ready, setReady] = useState(false);
-  const textures = useCaseTextures(() => { setReady(true); onReady?.(); });
+  const [frameloop, setFrameloop] = useState(returning != null && !reduced ? "never" : "always");
+  const textures = useCaseTextures(() => onReady?.());
   const refs = useRef([]);
   const setRef = useMemo(() => cds.map((_, i) => (el) => { refs.current[i] = el; }), []);
   const sweep = useRef();
@@ -331,6 +394,7 @@ export default function ShelfScene({ selected, hovered, opening, returning, redu
   return (
     <Canvas
       shadows
+      frameloop={frameloop}
       dpr={[1, 1.75]}
       camera={{ position: [0, 0.7, 4.35], fov: FOV, near: 0.05, far: 30 }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
@@ -360,6 +424,7 @@ export default function ShelfScene({ selected, hovered, opening, returning, redu
         />
       ))}
       {!reduced && <Sparkles count={60} scale={[3, 1.6, 2]} position={[0, 0.8, 0.6]} size={1.4} speed={0.15} opacity={0.35} color="#ffdcb0" />}
+      <Warmup textures={textures} onCompiled={() => setFrameloop("always")} onWarm={() => setReady(true)} />
       <Picker pickRef={pickRef} selectedRef={selectedRef} />
       <Director selected={selected} hovered={hovered} opening={opening} returning={returning} reduced={reduced} refs={refs} onOpened={onOpened} onReturned={onReturned} sweep={sweep} ready={ready} />
     </Canvas>

@@ -26,16 +26,6 @@ flowchart LR
 | [lipsync-sync](lipsync-sync.md) | Makes count-in playback tracks to film to, then lines every take up with the song |
 | [Boogie filter](boogie-filter.md) | The look of my week 4 inspiration board, turned into a style I can apply to footage |
 
-## What I added after the first run
-
-*To fill in:* for example, the slow-mo option (`--speed 2`) after finding that the G7X's 120p mode records no sound.
-
 ## Division of labor
 
-*To fill in, one honest line:* what I decided and tested (the workflow, what counts as in sync, the filming), and what Claude wrote (the scripts and the `SKILL.md` text).
-
 The [Video Studio](../week-7/video-studio.md) app that runs these skills behind buttons came later, in week 7.
-
-## What it taught me about media or AI
-
-*To fill in.*

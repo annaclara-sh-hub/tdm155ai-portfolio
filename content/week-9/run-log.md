@@ -127,7 +127,3 @@ Anna Clara was the traitor, so my hunch held, though I was only fairly sure at t
 ### 30. Stopped
 
 The run was stopped by me in round 3.
-
-## What it taught me about media or AI
-
-*To fill in.*

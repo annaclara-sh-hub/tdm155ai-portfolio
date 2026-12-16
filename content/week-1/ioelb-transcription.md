@@ -8,7 +8,6 @@ kind: transcription
 
 Talcott Parsons's file from the International Organizations Employees Loyalty Board, which had to clear him for a UNESCO consultancy: his sworn affidavit, his notes on the interview with the examiner, and related letters. Each scan sits directly above its transcription. Printed, published material in the folder is described rather than transcribed.
 
-
 **Source:** Photographs IMG_0218–IMG_0259 (42 images), folder labeled "— IOELB —" / "1954–1955" (International Organizations Employees Loyalty Board), acc. # 12004. Talcott Parsons's loyalty clearance for a UNESCO consultancy, with related materials.
 
 **Conventions:** Original spelling, typos and line breaks within paragraphs are kept (paragraphs are rejoined). *[handwritten: …]* marks handwriting, ~~strikethrough~~ marks deletions, [inserted: …] marks interlinear additions, [illegible] marks unreadable text and [word?] marks an uncertain reading. Text bleeding through from pages beneath is ignored. Published, copyrighted printed material (a newspaper review and a *Yale Review* article) is described and cited rather than transcribed.
@@ -677,7 +676,3 @@ Department of Social Relations
 Harvard University
 Emerson Hall
 Cambridge 38, Massachusetts
-
-## What it taught me about media or AI
-
-*To fill in.*

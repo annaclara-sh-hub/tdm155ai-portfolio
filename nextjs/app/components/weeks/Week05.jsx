@@ -2,8 +2,7 @@ import "./w05.css";
 import Md from "../week/Md.jsx";
 import Taught from "../week/Taught.jsx";
 import Reveal from "../week/Reveal.jsx";
-import Placeholder from "../week/Placeholder.jsx";
-import { Slot } from "../week/Placeholder.jsx";
+import { isReal, Slot } from "../week/Placeholder.jsx";
 import { body, intro, plainText, section, sections, tables, taught } from "../../../lib/sections.mjs";
 
 // The first sentence of a passage that contains `needle`, as written (for a pull quote; never paraphrased).
@@ -12,7 +11,7 @@ function sentenceWith(text, needle) {
   return sentences.find((s) => s.toLowerCase().includes(needle)) || "";
 }
 
-// CD 05 · BEHIND THE GREEN SCREEN. A production diary: a chroma-green monitor with nothing on it yet, the crew's
+// CD 05 · BEHIND THE GREEN SCREEN. A production diary: a chroma-green monitor playing the dance take, the crew's
 // call sheet, a desk with the footnote detector on it, and the context pack pinned up as ideas.
 export default function Week05({ cd, readme, docs, page }) {
   const gs = page["green-screen"];
@@ -47,15 +46,14 @@ export default function Week05({ cd, readme, docs, page }) {
           <p className="w05-sub">{readme.data.headline}</p>
           <p className="w05-lede">{readme.description}</p>
         </div>
-        <figure className="w05-monitor">
+        {isReal(cd.assets.greenScreenDance) && <figure className="w05-monitor">
           <div className="w05-monitor-screen">
-            <span className="w05-rec" aria-hidden="true">● STBY</span>
+            <span className="w05-rec" aria-hidden="true">● REC</span>
             <span className="w05-tc" aria-hidden="true">00:00:00:00</span>
-            <p className="w05-tocome">Videos<br />still to come</p>
-            <Slot slot={cd.assets.greenScreenVideo} kind="video" className="w05-monitor-slot" />
+            <Slot slot={cd.assets.greenScreenDance} kind="image" className="w05-monitor-gif" />
           </div>
           <figcaption className="w05-monitor-cap"><span>CAM A · studio green</span><a href={gs.href}>Session notes →</a></figcaption>
-        </figure>
+        </figure>}
       </header>
 
       <section className="w05-diary" aria-labelledby="w05-diary-title">
@@ -83,8 +81,15 @@ export default function Week05({ cd, readme, docs, page }) {
               <Md doc={gs} source={s.text} />
             </div>
           ))}
-          <Placeholder slot={cd.assets.studioPhotos} kind="photo" className="w05-ph" />
         </div>
+        {["flying1", "flying2", "flying3"].some((k) => isReal(cd.assets[k])) && (
+          <div className="w05-flying">
+            <p className="w05-slate"><span>Stills</span>Flying attempts</p>
+            <div className="w05-flying-row">
+              {["flying1", "flying2", "flying3"].map((k) => <Slot key={k} slot={cd.assets[k]} kind="image" className="w05-flying-img" />)}
+            </div>
+          </div>
+        )}
         <p className="w05-liner"><a href={gs.href}>Read the liner notes: {gs.title} →</a></p>
       </section>
 

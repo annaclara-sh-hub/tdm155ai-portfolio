@@ -42,7 +42,3 @@ One page each, practical, with steps you can rehearse:
 
 - Dictate a three-minute note after watching each reference and save the transcripts here.
 - Ask Claude: *"Read this pack and tell me what you'd still need to know to help me plan the shoot."* The gaps it names are your open questions.
-
-## What it taught me about media or AI
-
-*To fill in.*

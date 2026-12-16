@@ -10,7 +10,6 @@ kind: "Skill 3 · film and sync"
 >
 > Lives at `~/.claude/skills/lipsync-sync/SKILL.md`, with `scripts/lipsync.py`.
 
-
 Lip-sync takes are hard to line up by eye. This skill fixes that at both ends:
 
 1. **Before filming:** a playback track = 1 s silence → a count-in (accented first click) → the song from the exact moment the user picks. They play it from a phone or speaker while filming, so every take records the same clicks.
@@ -83,7 +82,3 @@ Offer `open <out-dir>` to show the folder in Finder.
 - Consistently late/early by the same small amount on every take: check the take was filmed at a normal frame rate, or that slow-mo takes were synced with a `--speed` cue (see below).
 - Drifts over a long take: rare on phones. Split it into shorter takes and sync again.
 - `failed`: listen to the take. Was the playback audible? If the take misses the count-in entirely, it still syncs as long as some of the first 12 s of the section is in it; otherwise make a playback track that starts later.
-
-## What it taught me about media or AI
-
-*To fill in.*

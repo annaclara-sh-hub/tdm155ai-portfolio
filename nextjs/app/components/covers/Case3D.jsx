@@ -15,11 +15,11 @@ export default function Case3D({ cd, size, className = "", boxRef, style }) {
     <span className={`case3d ${className}`} style={{ "--s": `${size}px`, ...style }} aria-hidden="true">
       <span className="case3d-box" ref={boxRef}>
         <span className="case3d-face case3d-front">
-          <CoverArt cd={cd} size={512} alt="" className="case3d-cover" />
+          <CoverArt cd={cd} size={512} alt="" className="case3d-cover" eager />
           <span className="case3d-gloss" />
         </span>
         <span className="case3d-face case3d-back" style={{ background: cd.color }} />
-        <span className="case3d-face case3d-spine"><SpineArt cd={cd} className="case3d-spine-art" /></span>
+        <span className="case3d-face case3d-spine"><SpineArt cd={cd} className="case3d-spine-art" eager /></span>
         <span className="case3d-face case3d-edge-r" />
         <span className="case3d-face case3d-top" />
         <span className="case3d-face case3d-bottom" />

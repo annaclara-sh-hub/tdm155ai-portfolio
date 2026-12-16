@@ -2,7 +2,7 @@ import "./w10.css";
 import Md from "../week/Md.jsx";
 import Taught from "../week/Taught.jsx";
 import Reveal from "../week/Reveal.jsx";
-import { Slot } from "../week/Placeholder.jsx";
+import { isReal, Slot } from "../week/Placeholder.jsx";
 import W10Synth from "./W10Synth.jsx";
 import W10Gloves from "./W10Gloves.jsx";
 import { body, bullets, intro, paragraphs, plainText, section, sections, tables } from "../../../lib/sections.mjs";
@@ -83,7 +83,7 @@ export default function Week10({ cd, readme, docs, page }) {
   const { hands, either } = gloves ? handsFrom(gloves) : { hands: [], either: "" };
   const ordered = [...hands.filter((h) => h.side === "left"), ...hands.filter((h) => h.side !== "left")];
   const madeText = gloves ? section(gloves, "How it was made") : "";
-  const improve = (gloves ? section(gloves, "What to improve") : "").replace(/^\*(to fill in):\*\s*/i, "To fill in: ");
+  const improve = gloves ? section(gloves, "What to improve") : "";
   const right = hands.find((h) => h.side === "right");
   const rowFor = (re) => right?.rows.find(([move]) => re.test(move));
   const pitchRow = rowFor(/height/i);
@@ -134,6 +134,18 @@ export default function Week10({ cd, readme, docs, page }) {
         </section>
       )}
 
+      {isReal(cd.assets.imogen) && isReal(cd.assets.mine) && (
+        <section className="w10-compare" aria-labelledby="w10-compare-h">
+          <p className="w10-tag">The original and mine</p>
+          <h2 id="w10-compare-h">Gloves, then no gloves</h2>
+          <div className="w10-compare-grid">
+            <figure><Slot slot={cd.assets.imogen} kind="image" className="w10-compare-img" /><figcaption>Imogen Heap and the Mi.Mu gloves (Dezeen)</figcaption></figure>
+            <figure><Slot slot={cd.assets.mine} kind="image" className="w10-compare-img" /><figcaption>My version, improved December 7, with the note column</figcaption></figure>
+          </div>
+          {gloves && <Md doc={gloves} source={section(gloves, "The original and my version")} className="w10-compare-text" />}
+        </section>
+      )}
+
       <section className="w10-demo" aria-labelledby="w10-demo-h">
         <p className="w10-tag">Try it</p>
         <h2 id="w10-demo-h">Play the gloves</h2>
@@ -145,11 +157,11 @@ export default function Week10({ cd, readme, docs, page }) {
         </details>
       </section>
 
-      <section className="w10-video" aria-labelledby="w10-video-h">
+      {isReal(cd.assets.glovesVideo) && <section className="w10-video" aria-labelledby="w10-video-h">
         <p className="w10-tag">Documentation</p>
         <h2 id="w10-video-h">The real thing</h2>
         <Slot slot={cd.assets.glovesVideo} kind="video" className="w10-slot" />
-      </section>
+      </section>}
 
       {gloves && (
         <section className="w10-made" aria-labelledby="w10-made-h">
@@ -159,10 +171,10 @@ export default function Week10({ cd, readme, docs, page }) {
             {bullets(madeText).map((b, i) => <Reveal as="li" key={i} delay={i * 90}><Md doc={gloves} source={b} /></Reveal>)}
           </ul>
           {paragraphs(madeText).map((p, i) => <p className="w10-warn" key={i}><span aria-hidden="true">🎧</span> {plainText(p)}</p>)}
-          <div className="w10-improve">
+          {improve && <div className="w10-improve">
             <p className="w10-tag">What to improve</p>
-            <Md doc={gloves} source={improve || "*To fill in.*"} />
-          </div>
+            <Md doc={gloves} source={improve} />
+          </div>}
           {sections(body(gloves)).list.some((s) => /^where it lives/i.test(s.title)) && (
             <details className="w10-assign"><summary>Where it lives</summary><Md doc={gloves} source={section(gloves, "Where it lives")} /></details>
           )}

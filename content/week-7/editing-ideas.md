@@ -34,7 +34,3 @@ status: idea
 | Time | Decision | Why | Reference |
 | --- | --- | --- | --- |
 | 0:00 | | | |
-
-## What it taught me about media or AI
-
-*To fill in.*

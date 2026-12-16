@@ -17,7 +17,3 @@ I externalized it. In class I made [my first two skills](first-skills.md): Markd
 Then I wrote the skills the music video needed. Three skills cover the chain from a YouTube link to takes already synced in iMovie: [youtube-to-mp3](youtube-to-mp3.md), [beat-lyric-map](beat-lyric-map.md) and [lipsync-sync](lipsync-sync.md). Each skill's full `SKILL.md` is on its own page. I also turned the screenshots from my [week 4 inspiration board](../week-4/inspiration-board.md) into the [Boogie filter](boogie-filter.md), a style I can apply to my own footage.
 
 I hadn't built the editing app yet. That came in [week 7](../week-7/README.md).
-
-## What it taught me about media or AI
-
-*To fill in.*

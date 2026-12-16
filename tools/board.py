@@ -279,6 +279,5 @@ else:
             "- **AI works best as a world, not a face.** The AI videos are strongest as backgrounds and transitions (*The Hardest Part*, *Montero*). Up close, the lip-sync is where they fail.",
             "- **Everybody gets a moment.** *Happy*, *Can't Stop the Feeling* and *La La La* give one person one shot, then bring everyone together at the end. That's how to put a whole dorm floor in one video.",
             "- **Wide and close, daylight and color.** The feel-good videos sit in bright, saturated daylight and swing between wide lenses close to people (*The Lazy Song*, *Beauty and a Beat*) and dead-center symmetrical wides (*Black Magic*, *Party in the U.S.A.*).", "",
-            "## My shortlist", "", "*To fill in:* the three or four effects and camera ideas I'm actually using, and which section of the song each one goes in.", "",
-            "## What it taught me about media or AI", "", "*To fill in.*", ""]
+            ]
     print("\n".join(out))

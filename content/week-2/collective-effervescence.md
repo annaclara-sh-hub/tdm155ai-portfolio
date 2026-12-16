@@ -47,11 +47,3 @@ One prompt, `collective effervescence`, sent to the first twenty text-to-image e
 ![19. fal-ai/flux-2 (FLUX)](/media/week-2/collective-effervescence/19-fal_ai_flux_2.jpg)
 
 ![20. xai/grok-imagine-image (Grok)](/media/week-2/collective-effervescence/20-xai_grok_imagine_image.jpg)
-
-## What I noticed
-
-*To fill in:* which models read the phrase as a crowd, a concert, or a ritual, and which turned it into abstract light or bubbles.
-
-## What it taught me about media or AI
-
-*To fill in.*

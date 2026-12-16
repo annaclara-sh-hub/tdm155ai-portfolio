@@ -43,7 +43,7 @@ export default function Week07({ cd, readme, docs, page }) {
 
   const facetime = section(plan, "Choreography and costumes");
   const laptop = section(plan, "The laptop test");
-  const split = (t) => { const ps = t.split(/\n\s*\n/); return { said: ps.filter((p) => !/^\*To (fill in|add)/i.test(p)).join("\n\n"), stub: ps.filter((p) => /^\*To (fill in|add)/i.test(p)).join("\n\n") }; };
+  const split = (t) => ({ said: t });
   const ft = split(facetime);
   const lt = split(laptop);
 
@@ -113,7 +113,6 @@ export default function Week07({ cd, readme, docs, page }) {
           <h3 className="w07-label">Bin · screenshots</h3>
           <Md doc={vs} source={shotsProse.find((p) => !/^\*To add/i.test(p)) || ""} className="w07-prose" />
           <Gallery images={gallery} className="w07-film" itemClassName="w07-frame" label="Video Studio screenshots" />
-          <Md doc={vs} source={shotsProse.find((p) => /^\*To add/i.test(p)) || ""} />
         </div>
         <a className="w07-more" href={vs.href}>Read the liner notes →</a>
       </section>
@@ -126,14 +125,12 @@ export default function Week07({ cd, readme, docs, page }) {
             <h3>Choreography and costumes, over FaceTime</h3>
             <Slot slot={cd.assets.faceTime} kind="image" className="w07-ph" />
             <Md doc={plan} source={ft.said} />
-            <Md doc={plan} source={ft.stub} />
           </Reveal>
           <Reveal className="w07-daily w07-ng" delay={120}>
             <span className="w07-ng-tag" aria-hidden="true">NG</span>
             <h3>The laptop test</h3>
             <Slot slot={cd.assets.laptopTest} kind="video" className="w07-ph" />
             <Md doc={plan} source={lt.said} />
-            <Md doc={plan} source={lt.stub} />
           </Reveal>
         </div>
         <a className="w07-more" href={plan.href}>Read the liner notes →</a>

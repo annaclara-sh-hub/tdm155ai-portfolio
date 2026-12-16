@@ -8,7 +8,6 @@ kind: transcription
 
 The Harvard Department of Sociology, then Department of Social Relations, annual reports from 1945–46 to 1954–55, mostly by Talcott Parsons as chairman. Each scan sits directly above its transcription.
 
-
 Source: photographs IMG_9860–IMG_9961 (101 images; no IMG_9899) of a folder labeled "Sociology Dept. - annual report 1931 - 1955" (Harvard Department of Sociology / Department of Social Relations annual reports).
 
 Conventions: text is transcribed as typed, original spelling kept. `[handwritten: …]` = manuscript additions; `[illegible]` / `[word?]` = unreadable or uncertain readings; other bracketed notes are transcriber's remarks. Underlining is rendered as _italics_.
@@ -34,13 +33,11 @@ Conventions: text is transcribed as typed, original spelling kept. `[handwritten
 
 ### IMG_9860.JPG
 
-
 ![IMG_9860](/media/week-1/dsr/IMG_9860.jpg)
 
 [Folder cover; handwritten on tab:] [handwritten: Sociology Dept. - annual report 1931 - 1955]
 
 ### IMG_9861.JPG
-
 
 ![IMG_9861](/media/week-1/dsr/IMG_9861.jpg)
 
@@ -60,7 +57,6 @@ In the course of the year, two additions to the permanent staff were made. Mr. G
 
 ### IMG_9862.JPG
 
-
 ![IMG_9862](/media/week-1/dsr/IMG_9862.jpg)
 
 Department of Sociology -2- September 24, 1946
@@ -72,7 +68,6 @@ As compared with the previous year, the staff of the Department was strengthened
 There were no new major publications by members of the Department, although there were articles in professional journals. Both Professor Sorokin and Professor Zimmerman, however, completed manuscripts of new books. Professor Sorokin was elected an Associate Member of the Royal Academy of Sciences of Belgium, and Professor Zimmerman, an Honorary Fellow of the Mark Twain Society.
 
 ### IMG_9863.JPG
-
 
 ![IMG_9863](/media/week-1/dsr/IMG_9863.jpg)
 
@@ -94,7 +89,6 @@ enclosures
 
 ### IMG_9864.JPG
 
-
 ![IMG_9864](/media/week-1/dsr/IMG_9864.jpg)
 
 DEPARTMENT OF SOCIAL RELATIONS
@@ -110,7 +104,6 @@ On the undergraduate level the Department has offered a program of instruction i
 [page continues on next image]
 
 ### IMG_9865.JPG
-
 
 ![IMG_9865](/media/week-1/dsr/IMG_9865.jpg)
 
@@ -130,7 +123,6 @@ In order to facilitate the integration of the subject matter of the different br
 
 ### IMG_9866.JPG
 
-
 ![IMG_9866](/media/week-1/dsr/IMG_9866.jpg)
 
 [Photographed rotated 90°]
@@ -146,7 +138,6 @@ The Department began in the summer term of 1946 with nine members on permanent a
 [page continues on next image]
 
 ### IMG_9867.JPG
-
 
 ![IMG_9867](/media/week-1/dsr/IMG_9867.jpg)
 
@@ -165,7 +156,6 @@ One of the most important features of the Department is its close integration wi
 [page continues on next image]
 
 ### IMG_9868.JPG
-
 
 ![IMG_9868](/media/week-1/dsr/IMG_9868.jpg)
 
@@ -191,7 +181,6 @@ Professor Clyde Kluckhohn was elected President of the American Anthropological 
 
 ### IMG_9869.JPG
 
-
 ![IMG_9869](/media/week-1/dsr/IMG_9869.jpg)
 
 6.
@@ -207,7 +196,6 @@ September 23, 1947.
 
 ### IMG_9870.JPG
 
-
 ![IMG_9870](/media/week-1/dsr/IMG_9870.jpg)
 
 DEPARTMENT OF SOCIAL RELATIONS
@@ -220,7 +208,6 @@ Total enrollments in courses stood at 1,539 in the fall term of 1946, 2598 in th
 
 ### IMG_9871.JPG
 
-
 ![IMG_9871](/media/week-1/dsr/IMG_9871.jpg)
 
 [Photographed rotated 90°]
@@ -232,7 +219,6 @@ Thus from 1946-47 to 1948-49 total course enrollments increased by 92%, undergra
 This discrepancy between the rate of expansion in numbers of students and that of staff teaching time has in combination with various other circumstances tended to place an increasingly heavy burden on the staff. On the teaching side, this has been still further accentuated by a shift in the composition of the student body which has not yet fully worked itself out, namely, that each year, a larger proportion of our students are of advanced standing. For undergraduates this means larger numbers of distinction theses needing direction. On the graduate level, the advanced students require considerably more individual attention, especially when they reach the stage of dissertation work. The burden of thesis reading and oral examinations also tends to increase.
 
 ### IMG_9872.JPG
-
 
 ![IMG_9872](/media/week-1/dsr/IMG_9872.jpg)
 
@@ -247,7 +233,6 @@ One opportunity to do this has been presented by developments in the Research pr
 [page continues on next image]
 
 ### IMG_9873.JPG
-
 
 ![IMG_9873](/media/week-1/dsr/IMG_9873.jpg)
 
@@ -265,7 +250,6 @@ A notable field of interdepartmental interest in which this Department has been 
 
 ### IMG_9874.JPG
 
-
 ![IMG_9874](/media/week-1/dsr/IMG_9874.jpg)
 
 \- 5 -
@@ -281,7 +265,6 @@ The Department's program of training in Clinical Psychology naturally brings its
 [page continues on next image]
 
 ### IMG_9875.JPG
-
 
 ![IMG_9875](/media/week-1/dsr/IMG_9875.jpg)
 
@@ -302,7 +285,6 @@ Of its regular staff, the Department lost at the end of the year the services of
 [page continues on next image]
 
 ### IMG_9876.JPG
-
 
 ![IMG_9876](/media/week-1/dsr/IMG_9876.jpg)
 
@@ -357,9 +339,7 @@ Chairman
 
 [handwritten in lower left margin, two columns of names: Sutton / Andrade — Tolman / Shils / White / Price]
 
-
 ### IMG_9877.JPG
-
 
 ![IMG_9877](/media/week-1/dsr/IMG_9877.jpg)
 
@@ -373,7 +353,6 @@ It may help illuminate our graduate situation if attention is called to an impor
 
 ### IMG_9878.JPG
 
-
 ![IMG_9878](/media/week-1/dsr/IMG_9878.jpg)
 
 \- 2 -
@@ -383,7 +362,6 @@ Universities of Michigan and of California and the Departments of Sociology at C
 It has been the policy of the Department, in general, to admit only graduate students who seemed at the time to be very promising candidates for the Ph.D. There are a few exceptions where a less advanced level of training would serve a speical purpose - for instance an army officer detailed here for a year, or a young medical doctor who wants a year's work in Social Relations before undertaking a Psychiatric internship. Of course there is attrition, so that by no means all are able to complete the Ph.D., some because they cannot live up to the severe standards we have set, others because they are forced to drop out by personal circumstances. But our aim is to emulate the Medical School policy, that every man admitted is a suitable candidate for a full professional career, rather than the older Law School policy, which systematically eliminated a
 
 ### IMG_9879.JPG
-
 
 ![IMG_9879](/media/week-1/dsr/IMG_9879.jpg)
 
@@ -399,7 +377,6 @@ It was said at the beginning of this report that the main keynote of the Departm
 
 ### IMG_9880.JPG
 
-
 ![IMG_9880](/media/week-1/dsr/IMG_9880.jpg)
 
 \- 4 -
@@ -412,7 +389,6 @@ However, certain new measures have also been taken to aid in this integration. A
 
 ### IMG_9881.JPG
 
-
 ![IMG_9881](/media/week-1/dsr/IMG_9881.jpg)
 
 \- 5 -
@@ -422,7 +398,6 @@ It was therefore decided to institute four general courses on the graduate level
 But integration of the different branches of the field is not only a problem for the student, it is also one for the faculty. Even in the departments which do not face such complex problems of integration as ours it is often noted how rarely colleagues indulge in the kind of serious technical discussion which helps them to understand each other and really to learn from each other. To reap the advantages of our organizational unification for the promotion of our field, as well as to counteract the natural tendency for very busy men to confine their relations to the administrative level unless they happened to be working on a specific common project, it was felt that some positive action was necessary. Fortunately an opportunity was opened up by a suggestion from the officers of the Carnegie Corporation of New York. Out of this developed a project for which they have given a grant, to promote work on the theoretical synthesis of the fields involved in the Department. For this purpose the Chairman of the Department has been relieved of teaching and administrative duties for the Fall Term of 1949. In addition Professor Edward C. Tolman of the University of California and Professor Edward Shils of the University of Chicago
 
 ### IMG_9882.JPG
-
 
 ![IMG_9882](/media/week-1/dsr/IMG_9882.jpg)
 
@@ -440,11 +415,9 @@ But so far, we feel, the possibilities of the relationship in research have only
 
 ### IMG_9883.JPG
 
-
 ![IMG_9883](/media/week-1/dsr/IMG_9883.jpg)
 
 [Second photograph of page 6, same as IMG_9882; text identical]
-
 
 \- 6 -
 
@@ -457,7 +430,6 @@ Another problem, the most serious which the Department faces in the coming year,
 But so far, we feel, the possibilities of the relationship in research have only begun to be exploited. In addition to Dr. Bruner's work at the Boston Psychopathic Hospital another interesting step has been taken in the arrangement that Dr. R. F. Bales shall join the staff of the Massachusetts General Hospital, bringing his methods of research in the field of small groups to their work, and
 
 ### IMG_9884.JPG
-
 
 ![IMG_9884](/media/week-1/dsr/IMG_9884.jpg)
 
@@ -475,7 +447,6 @@ There are many complex facets of these problems, and many difficulties in the wa
 
 ### IMG_9885.JPG
 
-
 ![IMG_9885](/media/week-1/dsr/IMG_9885.jpg)
 
 \- 8 -
@@ -487,7 +458,6 @@ Dr. John M. Roberts came to us from the University of Minnesota as Assistant Pro
 There were also two important new appointments in the field of Social Psychology, the return of Dr. Leo Postman as Assistant Professor, and the addition of Dr. William [O.? faint; possibly C.] Jenkins as Lecturer, coming from the University of Indiana. In Clinical Psychology the Department benefited from the appointment of Dr. Alice Joseph, and Dr. Elvin Semrad, and Dr. Bert Kaplan. Dr. Joseph's appointment was made possible by a grant from the U.S. Public Health Service.
 
 ### IMG_9886.JPG
-
 
 ![IMG_9886](/media/week-1/dsr/IMG_9886.jpg)
 
@@ -502,7 +472,6 @@ Though his major appointment is in the Faculty of Education the Department is mo
 Only four new appointments to the regular staff were made for 1949-50. One was Francis X. Sutton as Assistant Professor of Sociology and of General Education whose time will be shared between this Department and the Committee on General Education. Second, Dr. Celeste Andrade as Instructor in Sociology,
 
 ### IMG_9887.JPG
-
 
 ![IMG_9887](/media/week-1/dsr/IMG_9887.jpg)
 
@@ -521,7 +490,6 @@ Other major publications were as follows:
 G. W. Allport, German translation of his Personality, a Psychological Interpretation
 
 ### IMG_9888.JPG
-
 
 ![IMG_9888](/media/week-1/dsr/IMG_9888.jpg)
 
@@ -570,7 +538,6 @@ Dr. Gardner served as Editor, American Journal of Orthopsychiatry.
 
 ### IMG_9889.JPG
 
-
 ![IMG_9889](/media/week-1/dsr/IMG_9889.jpg)
 
 [photographed upside down; folder tab visible: handwritten: Sociology Dept. ...]
@@ -616,7 +583,6 @@ TP:Y
 
 ### IMG_9890.JPG
 
-
 ![IMG_9890](/media/week-1/dsr/IMG_9890.jpg)
 
 [photographed upside down; appended table referred to on p. 3 of the 1948-49 report]
@@ -655,7 +621,6 @@ _Fall, 1949_
 
 ### IMG_9891.JPG
 
-
 ![IMG_9891](/media/week-1/dsr/IMG_9891.jpg)
 
 _Report of the Department of Social Relations._
@@ -672,7 +637,6 @@ There is a variety of other indications of the general acceptance of the Departm
 
 ### IMG_9892.JPG
 
-
 ![IMG_9892](/media/week-1/dsr/IMG_9892.jpg)
 
 -2-
@@ -687,7 +651,6 @@ A double conviction on our parts justified embarking on the foundation of the de
 
 ### IMG_9893.JPG
 
-
 ![IMG_9893](/media/week-1/dsr/IMG_9893.jpg)
 
 [Folder tab visible at right edge, handwritten: Sociology Dept. - annual report [year partly visible, possibly 1931-?]]
@@ -700,9 +663,7 @@ In this whole connection we must reiterate our appreciation of the wisdom of the
 
 In the nature of the case research is more closely connected with graduate than with undergraduate instruction. As has been noted in previous reports, in our graduate program we have placed special emphasis on apprenticeship in specific on-going research work as an integral part of the training process itself. This we have done partly through the setting up of research seminars
 
-
 ### IMG_9894.JPG
-
 
 ![IMG_9894](/media/week-1/dsr/IMG_9894.jpg)
 
@@ -718,7 +679,6 @@ There is one more specific area in which the Department has had a growing sense 
 
 ### IMG_9895.JPG
 
-
 ![IMG_9895](/media/week-1/dsr/IMG_9895.jpg)
 
 [page continues from previous image; folder tab at right, handwritten: "Sociology Dept. - annual report ..."]
@@ -732,7 +692,6 @@ The first of these concerns the problem of the status in a department of the fac
 The situation, however, is not so simple as such a formula might make it sound. In general there is no sharp line between the important fields of scientific research and training and the fields of their practical application. One principal aspect of this indistinctness concerns the importance of intimate familiarity with practical situations for certain types of research workers and teachers. This is oneprimary aspect of what is meant by "clinical psychology" namely the association with individual human beings in the direct context of the hospital or clinic, the guidance center etc. in situations where critical practical problems affecting their lives are being dealt with. A department concerned with the training of social scientists in the psychological field obviously cannot consider cutting its students off from such experience, and must make special provisionfor it. Furthermore there is no inherent reason
 
 ### IMG_9896.JPG
-
 
 ![IMG_9896](/media/week-1/dsr/IMG_9896.jpg)
 
@@ -748,7 +707,6 @@ A second major area of concern in connection with our graduate program has been 
 
 ### IMG_9897.JPG
 
-
 ![IMG_9897](/media/week-1/dsr/IMG_9897.jpg)
 
 [page continues from previous image]
@@ -760,7 +718,6 @@ The situation however, poses with great acuteness the problem of whether in our 
 It is one of the finest Harvard traditions that there should be a minimum of segregation between graduate and undergraduate instruction, that both should be responsibilities of the same faculty and departments should overlap considerably. The implementation of this policy may however present special difficulties in such a field as social relations. We may perhaps discern two main tendencies in their modes of integration, neither of which can, without some modification, provide a satisfactory solution for this department. One is the tendency dominant in the natural sciences, which it is perhaps not too much to say, is to make undergraduate concentration essentially pre-professional training, with the expectation that the considerable majority of concentrators plan to go on to professional careers in the
 
 ### IMG_9898.JPG
-
 
 ![IMG_9898](/media/week-1/dsr/IMG_9898.jpg)
 
@@ -778,7 +735,6 @@ Part of this shift in numbers is accounted for by factors extraneous to the appe
 
 ### IMG_9900.JPG
 
-
 ![IMG_9900](/media/week-1/dsr/IMG_9900.jpg)
 
 [page continues from previous image]
@@ -794,7 +750,6 @@ As indicated above, we hope for a stabilization which will represent a synthesis
 The feeling that the department has both an opportunity and a responsibility in the field of what, in this broad sense, has been referred to as General Education, is grounded on such considerations as the following. The development of social science in our area as increasingly technical science represents a major trend of our society and culture as a whole. That a major part of this development should take place in our time is, given the freedom of our society to develop its potentialities, inherently likely and important. But in the area of social science even more than in the other sciences it is vitally important that scientific knowledge should be kept in touch with the thinking of the educated public, the scientist, and the layman should be
 
 ### IMG_9901.JPG
-
 
 ![IMG_9901](/media/week-1/dsr/IMG_9901.jpg)
 
@@ -814,7 +769,6 @@ With regard to its own central permanent personnel the department has had proble
 
 ### IMG_9902.JPG
 
-
 ![IMG_9902](/media/week-1/dsr/IMG_9902.jpg)
 
 [duplicate photograph of page -10- (same as IMG_9901.JPG)]
@@ -833,7 +787,6 @@ With regard to its own central permanent personnel the department has had proble
 
 ### IMG_9903.JPG
 
-
 ![IMG_9903](/media/week-1/dsr/IMG_9903.jpg)
 
 [page continues from previous image]
@@ -849,7 +802,6 @@ The university administration has already committed substantial resources to the
 Fortunately no one department in a great university must rely only on its own resources. To all of our members, to be at Harvard with its immense resources in so many directions is one of the most important assets of their position. Certain of these connections which have developed since the inception of the Department have proved tobe of peculiarly great strategic significance in strengthening the resources available for our total job, through their own activities and through personnel whom we could not have brought here or kept with our own resources but who contribute greatly to our work.
 
 ### IMG_9904.JPG
-
 
 ![IMG_9904](/media/week-1/dsr/IMG_9904.jpg)
 
@@ -867,7 +819,6 @@ Personnel in our fields whose main responsibilities and base of support are in o
 
 ### IMG_9905.JPG
 
-
 ![IMG_9905](/media/week-1/dsr/IMG_9905.jpg)
 
 [page continues from previous image; photographed rotated 90°]
@@ -883,7 +834,6 @@ For the year 1950-51 there were only two changes in our permanent appointment si
 On the non-permanent levels, first Dr. Charles Morris of the University of Chicago spent the first of three half-years visiting lecturerships with us, giving staff and students the benefit of his philosophical perceptive on our problems. Assistant Professor John M. Roberts spend the year away from Cambridge as field director of the Comparative Study of Values in Five Cultures, being stationed in Gallup, New Mexico. Assistant Professor Daniel M. Levinson came to us from Western Reserve University. Looking toward 1951-52 appointments were made as follows; Marvin Opler, Visiting Lecturer in Social Anthropology, Peter Rossi, Assistant Professor of Sociology, Robert R. Bush, Instructor in Social Psychology, Walter Toman, Instructor in Social Psychology, David M. Schneider, Instructor in Social Anthropology, Kaspar D. Naegele, Instructor in Sociology, and Joseph A. Kahl, Instructor
 
 ### IMG_9906.JPG
-
 
 ![IMG_9906](/media/week-1/dsr/IMG_9906.jpg)
 
@@ -905,7 +855,6 @@ A collection of previously published papers _The Nature of Personality_ as well 
 
 ### IMG_9907.JPG
 
-
 ![IMG_9907](/media/week-1/dsr/IMG_9907.jpg)
 
 [page continues from previous image; last page of report]
@@ -926,7 +875,6 @@ Several members of the Department, in 1950-51 had professional honors or occupie
 
 ### IMG_9908.JPG
 
-
 ![IMG_9908](/media/week-1/dsr/IMG_9908.jpg)
 
 [new document; photographed rotated 90°]
@@ -943,7 +891,6 @@ Consideration of the problems involved in its position in the College has led th
 
 ### IMG_9909.JPG
 
-
 ![IMG_9909](/media/week-1/dsr/IMG_9909.jpg)
 
 [page continues from previous image]
@@ -957,7 +904,6 @@ These courses are so designed that they can also serve as appropriate prerequisi
 But even within our own program of concentration there are dangers in going too fast. There can easily creep into sequences of courses a spurious exaggeration of the necessity of the earlier as a prerequisite for the later with the result of impeding desirable experimentation with the different interests among our own students. We are, essentially, attempting to balance the in-
 
 ### IMG_9910.JPG
-
 
 ![IMG_9910](/media/week-1/dsr/IMG_9910.jpg)
 
@@ -975,7 +921,6 @@ With respect to the graduate training program the most important development has
 
 ### IMG_9911.JPG
 
-
 ![IMG_9911](/media/week-1/dsr/IMG_9911.jpg)
 
 [page continues from previous image]
@@ -986,9 +931,7 @@ must resist the pull of the growing profession of clinical psychology to carry u
 
 At the same time we feel that this change of emphasis should in no way imply a relinquishment of concern for giving our students opportunities for concrete work in clinical settings. In fact we have been in the course of increasing our facilities in that direction. The recent appointment of Dr. George Gardner of our staff to a clinical professorship in the Medical School constitutes a most important step in that direction. Another significant development, which has been under way for some time, is the increase in the amount of research work by members of all branches of our departmental staff in medical and hospital settings. This is by no means confined to clinical psychologists but in particular includes a number of studies by sociologists and social anthropologists. Indeed the medical and health field is becoming a critically important field for social relations studies in general, and not only for psychology. Having a firmly based program in that field, however, with its dual foundations in the psychology of personality and in the clinical study of the individual, has proved to be a strategically critical focus for this whole development and will continue to be. But a clinical program in a
 
-
 ### IMG_9912.JPG
-
 
 ![IMG_9912](/media/week-1/dsr/IMG_9912.jpg)
 
@@ -1003,7 +946,6 @@ When a program of graduate training was set up by the new Department of Social R
 Among those who have been granted Ph.D. degrees since the foundation of the Department the majority are in academic employment in a wide range of institutions including Yale, Princeton, Cornell, Haverford, Johns Hopkins, University of Chicago, University of Illinois, University of Indiana, Rutgers, Universotu pf Connecticut, Barnard College, Wellesley, Smith, Swarthmore, Goucher, and Boston University. Some, however, are in government positions and two
 
 ### IMG_9913.JPG
-
 
 ![IMG_9913](/media/week-1/dsr/IMG_9913.jpg)
 
@@ -1021,7 +963,6 @@ Since this report is written preliminary to taking a year's leave of absence, I 
 
 ### IMG_9914.JPG
 
-
 ![IMG_9914](/media/week-1/dsr/IMG_9914.jpg)
 
 -7-
@@ -1033,7 +974,6 @@ My strong personal feeling is that in the seven years since our enterprise was l
 But for obvious reasons measurement of our scientific productivity in terms of books published represents a serious distortion. In the first place there is a far larger volume of material already published in a wide variety of scientific journals which cannot be reviewed in detail simply because it is so various and extensive. Much of this material will be brought together later in book form, but it would present a more accurate picture of the growing points of the field, than would the titles of book publication. These contributions were reviewed in Professor Stouffer's five-year Report for the Laboratory in 1951, but this review of course is already well out of date. It is a highly important fact that such a large proportion of the work is being done by relatively young men. We have not yet had major syntheses in book form of their work beyond the doctoral level from such men as Bruner, Solomon, Mosteller, Inkeles, Bales(whose book was avowedly a highly tentative and preliminary statement), Lindzey, Roberts, Vogt, Bauer, Rossi, Bush, and a number of others.
 
 ### IMG_9915.JPG
-
 
 ![IMG_9915](/media/week-1/dsr/IMG_9915.jpg)
 
@@ -1048,7 +988,6 @@ But this actual and expected tangible evidence of productivity is only partially
 Summing up the impression one may speak first of a good beginning of a record of substantially pinned down accomplishment. The judgment that the already published record, especially if non-book publications be included, is something which could not have occurred even a decade earlier, and without bringing people together in a new organizational setting, and which will be very important in building for the future; this judgment seems to be amply justified.
 
 ### IMG_9916.JPG
-
 
 ![IMG_9916](/media/week-1/dsr/IMG_9916.jpg)
 
@@ -1066,7 +1005,6 @@ Of the permanent staff Professor Bruner had leave of absence for the whole year 
 
 ### IMG_9917.JPG
 
-
 ![IMG_9917](/media/week-1/dsr/IMG_9917.jpg)
 
 -10-
@@ -1083,7 +1021,6 @@ Appended to this report are a list of the staff's honors and major outside activ
 
 ### IMG_9918.JPG
 
-
 ![IMG_9918](/media/week-1/dsr/IMG_9918.jpg)
 
 [text of the following page, "Honors and Major Outside Activities of the Staff, 1951-52", shows faintly through the paper]
@@ -1095,7 +1032,6 @@ staff members, one covering the period 1946-47 to 1951-52 and the other from 195
 February 10, 1953
 
 ### IMG_9919.JPG
-
 
 ![IMG_9919](/media/week-1/dsr/IMG_9919.jpg)
 
@@ -1137,7 +1073,6 @@ Assistant Professor Francis X. Sutton taught summer school, 1952, at Columbia Un
 
 ### IMG_9920.JPG
 
-
 ![IMG_9920](/media/week-1/dsr/IMG_9920.jpg)
 
 [photographed rotated 90°; handwritten label on folder tab at right edge: "Sociology Dept. - annual [rep...]"]
@@ -1153,7 +1088,6 @@ In considering the undergraduate curriculum we have had very much in mind its re
 
 ### IMG_9921.JPG
 
-
 ![IMG_9921](/media/week-1/dsr/IMG_9921.jpg)
 
 [photographed rotated 90°; handwritten label on folder tab at right edge: "Sociology Dept. - annual report 1931 - 1955"]
@@ -1165,7 +1099,6 @@ A separate report on the first workings of the new Tutorial plan has already bee
 With respect to the graduate training program another important development has been the reorganization of the program of the psychological branch of the Department. The problem has focused on the relations between the programs in social and clinical psychology. As mentioned in previous reports we have felt that our function lay primarily in training men in research and in the background for teaching, and that we must resist the pull of the growing profession of clinical psychology to carry us too far in the direction of running a training school for the personnel of a practicing profession. To facilitate development in the desired direction we have for the current year reduced our new admissions in the psychological programs to thirteen, which is not much more than half the average of recent years. We have then put all of them together into a common two-year "proseminar" in which they are brought to a common level of their knowledge of basic principles in psychology. Only then do we feel that specialization in either the clinical or the social direction is justified. For the year, 1953-54, we feel that the implementation of this new policy will be immensely strengthened by the addition to our staff of a senior lecturer and two new
 
 ### IMG_9922.JPG
-
 
 ![IMG_9922](/media/week-1/dsr/IMG_9922.jpg)
 
@@ -1182,7 +1115,6 @@ Every year the Department attracts a large number of visitors from abroad and fr
 It is a pleasure to report that the Visiting Committee of the Department, with the approval of the Harvard Corporation, has taken the initiative in organizing an informal approach to selected groups of Harvard alumni and others, who might have an interest in adding to the endowment supporting permanent appointments. This is not a fund-raising campaign in any formal sense, but rather a quiet unpublicized educational effort looking toward indirect long-run rather than direct short run effects. Some intimate meetings, sponsored by alumni, have already been held in various cities, attended in each instance by two or more members of the Department. The Visiting Committee has sponsored an attractive pamphlet entitled, "Man's Greatest Problem: Man," for limited, selective distribution.
 
 ### IMG_9923.JPG
-
 
 ![IMG_9923](/media/week-1/dsr/IMG_9923.jpg)
 
@@ -1206,7 +1138,6 @@ Frederick Mosteller
 Acting Chairman
 
 ### IMG_9924.JPG
-
 
 ![IMG_9924](/media/week-1/dsr/IMG_9924.jpg)
 
@@ -1250,7 +1181,6 @@ Translation into Japanese: _Russia and the United States_, published by Toyo Kei
 
 ### IMG_9925.JPG
 
-
 ![IMG_9925](/media/week-1/dsr/IMG_9925.jpg)
 
 [text of the following page (Professional Honors; Editorships) shows faintly through the paper]
@@ -1264,7 +1194,6 @@ White, Robert W., _Lives in Progress: A Study of the Natural Growth of Personali
 Zimmerman, Carle C. (with DuWors, Richard E.), _Graphic Regional Sociology_, Phillips Book Store, Cambridge, Massachusetts, 1952 (photo-offset).
 
 ### IMG_9926.JPG
-
 
 ![IMG_9926](/media/week-1/dsr/IMG_9926.jpg)
 
@@ -1305,7 +1234,6 @@ Associate Professor R. L. Solomon:
 Consulting Editor, _Journal of Abnormal and Social Psychology_
 
 ### IMG_9927.JPG
-
 
 ![IMG_9927](/media/week-1/dsr/IMG_9927.jpg)
 
@@ -1352,7 +1280,6 @@ President, American Association for Public Opinion Research
 
 ### IMG_9928.JPG
 
-
 ![IMG_9928](/media/week-1/dsr/IMG_9928.jpg)
 
 [text of the following page (-10-, Outside Activities) shows faintly through the paper]
@@ -1388,7 +1315,6 @@ Professor Samuel A. Stouffer: public lectures include those at Army War College,
 Associate Professor Carle C. Zimmerman: at Catholic Rural Life Conference, Minnesota.
 
 ### IMG_9929.JPG
-
 
 ![IMG_9929](/media/week-1/dsr/IMG_9929.jpg)
 
@@ -1435,7 +1361,6 @@ Consultant, Reed College, Ford Self-Study Project.
 
 ### IMG_9930.JPG
 
-
 ![IMG_9930](/media/week-1/dsr/IMG_9930.jpg)
 
 -11-
@@ -1480,7 +1405,6 @@ Consultant, Officer Education Division, Maxwell Air Force Base, May-June, 1953.
 
 ### IMG_9931.JPG
 
-
 ![IMG_9931](/media/week-1/dsr/IMG_9931.jpg)
 
 _Report of the Department of Social Relations_
@@ -1498,7 +1422,6 @@ Since as the Chairman of the Department I was on leave of absence for the academ
 
 ### IMG_9932.JPG
 
-
 ![IMG_9932](/media/week-1/dsr/IMG_9932.jpg)
 
 -2-
@@ -1510,7 +1433,6 @@ that the Department and University must hold the clinical program in very light 
 "Major appointments in anthropology and social anthropology during the past year have considerably improved Harvard's national standing in this area. The appointments of Professor Cora DuBois as Zemurray Professor, of Evon Z. Vogt and John C. Pelzel as Associate Professors and of William Howells as Professor lead us to expect important new developments in
 
 ### IMG_9933.JPG
-
 
 ![IMG_9933](/media/week-1/dsr/IMG_9933.jpg)
 
@@ -1529,7 +1451,6 @@ undergraduate instruction and in several areas of research.
 1) interdisciplinary courses on research topics (example: vertical social mobility, values, small group research) that were being studied in the Department; the teaching to be done by instructors in the several fields, the same topic to be retained throughout the course;
 
 ### IMG_9934.JPG
-
 
 ![IMG_9934](/media/week-1/dsr/IMG_9934.jpg)
 
@@ -1551,7 +1472,6 @@ undergraduate instruction and in several areas of research.
 
 ### IMG_9935.JPG
 
-
 ![IMG_9935](/media/week-1/dsr/IMG_9935.jpg)
 
 -5-
@@ -1562,7 +1482,6 @@ by a year of the time required to complete graduate training, second that the De
 
 ### IMG_9936.JPG
 
-
 ![IMG_9936](/media/week-1/dsr/IMG_9936.jpg)
 
 -6-
@@ -1572,7 +1491,6 @@ year when it was tried for the first time effectively disposed of doubts about i
 "The creation for a five-year period by the Ford Foundation of a Center for Advanced Study in the Behavioral Sciences has stimulated much attention throughout the behavioral sciences. Many persons from the Department have been invited to attend during the next four years. In the first year (1954-55) Professor Clyde Kluckhohn will attend. With invitations extended to so many of the Department's staff, there will be certain problems created. At a meeting of heads of departments and members of the administration Dean Bundy expressed to Dr. Tyler the general policy of the University that when faculty members find it possible to finance themselves to leaves without pay which would improve their competence in research or training or further their actual research, every effort consistent with the maintenance of standards of instruction is made to grant such leaves. Because such leaves create problems inextricably linked with budgetary matters and annual appointments, a policy discussion with Mr. Bundy in the fall of 1954 should help greatly in the planning of such leaves with the least strain on instruction."
 
 ### IMG_9937.JPG
-
 
 ![IMG_9937](/media/week-1/dsr/IMG_9937.jpg)
 
@@ -1591,7 +1509,6 @@ The Department is happy to report that through the generosity of Mr. George W. N
 The Department, jointly with the Department of Anthropology, has also become the recipient of another most welcome scholarship grant. This is the William C. Martin Scholarship established by money left in the estate of the late William C. Martin, a brilliant graduate student in social anthropology who died tragically and suddenly while engaged in field study in Canada.
 
 ### IMG_9938.JPG
-
 
 ![IMG_9938](/media/week-1/dsr/IMG_9938.jpg)
 
@@ -1613,7 +1530,6 @@ Balancing these gains, besides the three already mentioned, there have been seve
 
 ### IMG_9939.JPG
 
-
 ![IMG_9939](/media/week-1/dsr/IMG_9939.jpg)
 
 [page photographed rotated 90°]
@@ -1627,7 +1543,6 @@ Professor Parsons was on leave of absence for the year serving as Visiting Profe
 Professor Sorokin was elected a permanent member of the Council of the International Institute of Sociology and Congress of Sociology. Professor Allport received a silver medallion from Columbia University and served there as a Bicentennial Lecturer. He also served on the National Commission for UNESCO, gave the Terry Lectures at Yale and the Suarez Lecture at Fordham. Professor Murray served as a member of the Planning Committee of the Ford
 
 ### IMG_9940.JPG
-
 
 ![IMG_9940](/media/week-1/dsr/IMG_9940.jpg)
 
@@ -1645,7 +1560,6 @@ Dr. George Gardner served as President of the American Academy of Child Psychiat
 
 ### IMG_9941.JPG
 
-
 ![IMG_9941](/media/week-1/dsr/IMG_9941.jpg)
 
 -11-
@@ -1661,7 +1575,6 @@ Dr. John P. Spiegel during the past year served as Chairman of the Committee on 
 Journal articles and contributions to symposia published by members of the Department are so numerous that I have not attempted to list them. Many of them, however, are important contributions. The following books were
 
 ### IMG_9942.JPG
-
 
 ![IMG_9942](/media/week-1/dsr/IMG_9942.jpg)
 
@@ -1691,7 +1604,6 @@ October 8, 1954
 
 ### IMG_9943.JPG
 
-
 ![IMG_9943](/media/week-1/dsr/IMG_9943.jpg)
 
 _Report of the Department of Social Relations_
@@ -1707,7 +1619,6 @@ On the basis of these recommendations the Department and Laboratory approached y
 
 ### IMG_9944.JPG
 
-
 ![IMG_9944](/media/week-1/dsr/IMG_9944.jpg)
 
 -2-
@@ -1722,7 +1633,6 @@ The field of small group study is one which to an unusual degree straddles the f
 
 ### IMG_9945.JPG
 
-
 ![IMG_9945](/media/week-1/dsr/IMG_9945.jpg)
 
 - 3 -
@@ -1733,9 +1643,7 @@ Professor McClelland's appointment represents a major step toward the solution o
 
 With almost disconcerting suddenness after the war, clinical psychology came to be established as an important practicing profession. Though ramifying into other fields, such as school counseling, its most important focus was on the field of mental health and it thus came into direct competition over a considerable area with the psychiatric branch of the medical profession; indeed a very important element in its rise lay in the shortage of trained psychiatrists.
 
-
 ### IMG_9946.JPG
-
 
 ![IMG_9946](/media/week-1/dsr/IMG_9946.jpg)
 
@@ -1751,7 +1659,6 @@ There were, however, two features of the situation which it was felt from the be
 
 ### IMG_9947.JPG
 
-
 ![IMG_9947](/media/week-1/dsr/IMG_9947.jpg)
 
 - 5 -
@@ -1763,7 +1670,6 @@ On both counts, however, we have felt that the primary functions of this Departm
 With respect to the second main problem, we have been greatly aided by the general trend of development, both nationally and locally. The rapprochement which has been taking place between medicine and public health on the one side, the behavioral sciences on the other, is a notable phenomenon of the social development of the time, and in the ten years of the Department's existence it has gained momentum greatly. Moreover, on the medical side it is
 
 ### IMG_9948.JPG
-
 
 ![IMG_9948](/media/week-1/dsr/IMG_9948.jpg)
 
@@ -1779,7 +1685,6 @@ In many discussions with Deans and others in the professional schools, members o
 
 ### IMG_9949.JPG
 
-
 ![IMG_9949](/media/week-1/dsr/IMG_9949.jpg)
 
 - 7 -
@@ -1791,7 +1696,6 @@ The possiblity of extension of this general kind of relationship - with or witho
 Perhaps the most serious administrative problem which confronted the Department during the year was that of policy toward leaves of absence. Since
 
 ### IMG_9950.JPG
-
 
 ![IMG_9950](/media/week-1/dsr/IMG_9950.jpg)
 
@@ -1805,7 +1709,6 @@ The demand for leaves of absence for 1955-56 does in fact seem to have been exce
 
 ### IMG_9951.JPG
 
-
 ![IMG_9951](/media/week-1/dsr/IMG_9951.jpg)
 
 - 9 -
@@ -1818,7 +1721,6 @@ Of those on leave for 1955-56 Inkeles, Lindzey and Schneider will be at the Ford
 
 ### IMG_9952.JPG
 
-
 ![IMG_9952](/media/week-1/dsr/IMG_9952.jpg)
 
 - 10 -
@@ -1828,7 +1730,6 @@ There is one other absence, which is not formally a leave since the incumbent wa
 Turning to imternal matters, there were no important changes of curriculum or the requirements for degrees in the current year. I should, however, like to comment briefly on the working of one innovation which was put into effect in the spring of 1953. We had become impressed with the perfunctory character of the traditional oral examination given to Ph.D. candidates after provisional acceptance of their dissertations, since it was exceedingly rare that rejection of the candidate would be seriously considered at that point. Hence we decided that the faculty time going into such examinations might be better used in other ways. We had, since the foundation of the Department, required a written prospectus of candidates planning dissertations. The innovation consisted in appointing a departmental committee to review the prospectus both among themselves and with the candidate in a semi-formal conference. Where these conferences have been held at the right stage, while the candidate's plan was
 
 ### IMG_9953.JPG
-
 
 ![IMG_9953](/media/week-1/dsr/IMG_9953.jpg)
 
@@ -1842,7 +1743,6 @@ It may be noted that 1955-56 is the tenth year of the operation of the Departmen
 
 ### IMG_9954.JPG
 
-
 ![IMG_9954](/media/week-1/dsr/IMG_9954.jpg)
 
 - 12 -
@@ -1854,7 +1754,6 @@ The most significant of the personnel changes of the year was the retirement, at
 In due course, in the fall of 1931 the new Department of Sociology was opened. Its staff and independent resources were small; one full professor, Sorokin; one Associate Professor inherited from Social Ethics, Ford, (and for
 
 ### IMG_9955.JPG
-
 
 ![IMG_9955](/media/week-1/dsr/IMG_9955.jpg)
 
@@ -1872,7 +1771,6 @@ When the Department of Social Relations was established, Sorokin was honestly an
 
 ### IMG_9956.JPG
 
-
 ![IMG_9956](/media/week-1/dsr/IMG_9956.jpg)
 
 - 14 -
@@ -1884,7 +1782,6 @@ Hence his retirement is rather different from such an event in the normal case. 
 I have to report the inevitable loss by the Department of the services of several members on non-permanent appointment. This includes two Assistant Professors. Peter D. Rossi, though one more year remained of his term,
 
 ### IMG_9957.JPG
-
 
 ![IMG_9957](/media/week-1/dsr/IMG_9957.jpg)
 
@@ -1902,7 +1799,6 @@ Fortunately these losses will be replaced by several new appointments. Two are A
 
 ### IMG_9958.JPG
 
-
 ![IMG_9958](/media/week-1/dsr/IMG_9958.jpg)
 
 - 16 -
@@ -1914,7 +1810,6 @@ In addition, three new instructors, all on part time with appointments shared wi
 The Department's teaching will, for 1955-56 be further strengthened by the return of Assistant Professor Caudill from a year's leave of absence, spent in field study in Japan, and by the appointment of three Visiting Lecturers. For the Fall Term Solomon E. Asch of Swarthmore College will be Visiting Lecturer in Social Psychology, and for the Spring Term Francis X. Barron of the University of California at Berkeley, will be Visiting Lecturer in Clinical Psychology, and Alvin Gouldner of the University of Illinois, Visiting Lecturer in Sociology (appointment to be formally recommended presently).
 
 ### IMG_9959.JPG
-
 
 ![IMG_9959](/media/week-1/dsr/IMG_9959.jpg)
 
@@ -1956,7 +1851,6 @@ Schutz, W.C. Group Behavior Studies, II: _Relation of Sociometric Choices to Per
 
 ### IMG_9960.JPG
 
-
 ![IMG_9960](/media/week-1/dsr/IMG_9960.jpg)
 
 [handwritten at right edge, on a separate sheet/folder behind, partly cut off: "Socio[logy?] 7[?]"]
@@ -1986,7 +1880,6 @@ _Professional Honors:_
 
 ### IMG_9961.JPG
 
-
 ![IMG_9961](/media/week-1/dsr/IMG_9961.jpg)
 
 -19-
@@ -2002,7 +1895,3 @@ _Professional Honors:_
 | Zimmerman, C. C. | During the fall term was a Fulbright Research Professor at the University of Rome. |
 
 [remainder of page blank]
-
-## What it taught me about media or AI
-
-*To fill in.*

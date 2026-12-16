@@ -3,7 +3,7 @@ title: Week 9
 eyebrow: Week 9 · Nov 4
 headline: The Boogie Villa
 description: Unit 3 begins with systems of agents. I remixed a reality-show system so four classmates' characters fight over our music video.
-order: [boogie-villa, run-log]
+order: [boogie-villa, run-log, werewolf-villa]
 ---
 
 ## The assignment
@@ -16,6 +16,4 @@ My Unit 2 project, the *Boogie Wonderland* music video and its context repositor
 
 I built [The Boogie Villa](boogie-villa.md), a remix of the class's *Divine Villa*. Four TDM 155AI students, played by agents, move into a reality-show villa and have to agree on one music video for *Boogie Wonderland*. One of them is a secret saboteur. I made the saboteur myself. The villa voted me out in round two.
 
-## What it taught me about media or AI
-
-*To fill in.*
+In December I came back to it and built [The Boogie Villa: After Dark](werewolf-villa.md), a werewolf extension: seven players, two saboteurs, an Editor and a Stylist, with every rule in code and a seat I can play live.

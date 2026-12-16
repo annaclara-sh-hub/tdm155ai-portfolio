@@ -19,7 +19,3 @@ The practice: with Claude, either **make a simple game that really works**, or *
 **Practice:** [Pitch Snake](pitch-snake.md) — a game that ties ear training to survival. Eat musical notes to grow. When you die, the only way to revive is to hear and identify pitches. Get 3 correct to continue playing.
 
 **The other idea:** an online version of Elle's song association game. I chose to build Pitch Snake instead.
-
-## What it taught me about media or AI
-
-*To fill in.*

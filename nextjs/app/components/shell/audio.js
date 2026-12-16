@@ -284,11 +284,6 @@ class Engine {
       this.analyser = this.ctx.createAnalyser();
       this.analyser.fftSize = 512;
       this.out.connect(this.analyser).connect(this.ctx.destination);
-      this.reverb = this.ctx.createConvolver();
-      this.reverb.buffer = impulse(this.ctx);
-      const reverbGain = this.ctx.createGain();
-      reverbGain.gain.value = 0.35;
-      this.reverb.connect(reverbGain).connect(this.out);
     }
     if (this.ctx.state === "suspended") this.ctx.resume().then(() => this.emit());
     this.emit();
@@ -384,6 +379,20 @@ class Engine {
     };
   }
 
+  // The reverb only serves the generated loops. Its impulse is a few hundred thousand random samples, so it is built
+  // the first time a loop needs it rather than inside the click that opens a CD (where it held up the first frame of
+  // the opening animation).
+  reverbBus() {
+    if (!this.reverb) {
+      this.reverb = this.ctx.createConvolver();
+      this.reverb.buffer = impulse(this.ctx);
+      const reverbGain = this.ctx.createGain();
+      reverbGain.gain.value = 0.35;
+      this.reverb.connect(reverbGain).connect(this.out);
+    }
+    return this.reverb;
+  }
+
   loopTrack(cd) {
     const ctx = this.ctx;
     const loop = loops[cd.n] || loops[1];
@@ -401,7 +410,7 @@ class Engine {
     delay.connect(gain);
     const send = ctx.createGain();
     send.gain.value = 0.6;
-    wet.connect(send).connect(this.reverb);
+    wet.connect(send).connect(this.reverbBus());
     const sixteenth = 60 / loop.bpm / 4;
     let next = ctx.currentTime + 0.08;
     let step = 0;

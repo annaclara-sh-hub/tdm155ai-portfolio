@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { cds } from "../../../archive/cds.mjs";
 import { getEngine } from "./audio.js";
 import Case3D from "../covers/Case3D.jsx";
-import { MINI_POSE, openCaseRect } from "./stage.js";
+import { MINI_POSE, openCaseRect, setFlying, settled } from "./stage.js";
 
 // The frame that stays mounted across every route: the page transitions (the flying cover between the shelf and a
 // week's top bar, and the fade between weeks), the sound engine, and the global mute.
@@ -42,6 +42,7 @@ export default function ArchiveShell({ children }) {
   flightRef.current = flight;
   const flyer = useRef(null);   // moves and scales (2D)
   const flyerBox = useRef(null); // turns (3D)
+  const landing = useRef(null);  // the flight whose final animation is running
   const timers = useRef([]);
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
@@ -107,25 +108,40 @@ export default function ArchiveShell({ children }) {
     const el = flyer.current;
     if (!f || !el) return;
     if (n && f.kind === "open" && f.cd.n === n) {
-      requestAnimationFrame(() => {
+      // The week has only just mounted: its first layout, paint and image decodes are still landing. Hold the case
+      // still (where a slow frame can't be seen) until the page has settled, then fly.
+      settled().then(() => {
+        // (in development React runs the week's effects twice, so this can be asked for twice: fly once)
+        if (flightRef.current !== f || !flyer.current || landing.current === f) return;
+        const el = flyer.current;
         const to = miniRect();
         if (!to) return setFlight(null);
+        landing.current = f;
         const timing = { duration: 700, easing: "cubic-bezier(.5,0,.15,1)", fill: "forwards" };
         // the turn leads the shrink a little, so the case reads as a 3D object the whole way
         flyerBox.current?.animate([{ transform: "rotateY(0deg) rotateX(0deg)" }, { transform: MINI_POSE }], { ...timing, easing: "cubic-bezier(.4,0,.2,1)" });
         el.animate([{ transform: "none" }, { transform: over(to) }], timing)
           .finished.then(() => setFlight((x) => (x === f ? null : x)), () => {});
       });
-    } else if (!n && f.kind === "close") {
+    } else if (!n && f.kind === "close" && landing.current !== f) {
+      landing.current = f;
       el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 150, fill: "forwards" })
         .finished.then(() => setFlight((x) => (x === f ? null : x)), () => {});
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // While a case is in the air, background work (cover painting) waits; see stage.js.
+  useEffect(() => {
+    if (!flight) return;
+    setFlying(true);
+    return () => setFlying(false);
+  }, [flight]);
+
   // Never leave a flyer stuck (e.g. browser back mid-transition).
   useEffect(() => {
     if (!flight) return;
-    const id = setTimeout(() => setFlight((x) => (x === flight ? null : x)), 4000);
+    // (a slow server can keep the destination waiting a while; once the last leg has started, let it finish)
+    const id = setTimeout(() => { if (landing.current !== flight) setFlight((x) => (x === flight ? null : x)); }, 4000);
     return () => clearTimeout(id);
   }, [flight]);
 

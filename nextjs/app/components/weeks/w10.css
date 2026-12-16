@@ -86,3 +86,11 @@
 
 .w10-page .taught { margin-bottom: 40px; }
 @media (max-width: 760px) { .w10-page .taught { margin-inline: 16px; } }
+
+/* the original Mi.Mu gloves next to my camera version */
+.w10-compare { max-width: 1200px; margin: 0 auto; padding: 80px clamp(16px, 5vw, 60px) 20px; }
+.w10-compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin: 24px 0; }
+.w10-compare-grid figure { margin: 0; }
+.w10-compare-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; box-shadow: 0 20px 50px #000a; }
+.w10-compare-grid figcaption { margin-top: 10px; font-size: 14px; opacity: .75; }
+.w10-compare-text { max-width: 720px; }

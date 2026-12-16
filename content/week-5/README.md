@@ -19,7 +19,7 @@ Organize it so that a person and an AI assistant can both understand the project
 
 ## What I did
 
-I went into the studio and tried out the green screen with a friend. We learned how to use it and brainstormed things we could do with it in the *Boogie Wonderland* video. It was a way to explore a form of media I hadn't worked with and get familiar with it. The [green screen page](green-screen.md) has the notes. The videos of the session are still to come, probably as a funny edit.
+I went into the studio and tried out the green screen with a friend. We learned how to use it and brainstormed things we could do with it in the *Boogie Wonderland* video. It was a way to explore a form of media I hadn't worked with and get familiar with it. The [green screen page](green-screen.md) has the notes.
 
 I also set up [a crew of nine sub-agents](sub-agents.md), one per job on a music video shoot, from a researcher and a beat mapper to a test audience. One was a joke doctor for gags, which I ended up dropping.
 

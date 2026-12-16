@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { cds, cdNumber, archive } from "../../../archive/cds.mjs";
 import { useArchive } from "../shell/ArchiveShell.jsx";
 import { getEngine } from "../shell/audio.js";
-import { SpineArt, coverURL } from "../covers/CoverArt.jsx";
+import { SpineArt, coverURL, spineURL } from "../covers/CoverArt.jsx";
 
 const ShelfScene = dynamic(() => import("./ShelfScene.jsx"), { ssr: false });
 
@@ -32,18 +32,23 @@ export default function Shelf({ albums }) {
   const pickRef = useRef(null);
   const router = useRouter();
 
-  // get every week page and the small covers ready while the visitor browses, so opening a CD doesn't wait
+  // get every week page, and the cover and spine the flying case shows, ready while the visitor browses, so opening
+  // a CD doesn't wait or paint mid-animation (the paints are queued one per idle moment; see shell/stage.js)
   useEffect(() => {
     const id = (window.requestIdleCallback || setTimeout)(() => {
-      cds.forEach((c) => { router.prefetch(`/${c.week}`); coverURL(c, 512); });
+      cds.forEach((c) => { router.prefetch(`/${c.week}`); coverURL(c, 512); spineURL(c); });
     });
     return () => (window.cancelIdleCallback || clearTimeout)(id);
   }, [router]);
 
-  // ?cd=N: we've just come back from that CD
+  // ?cd=N: we've just come back from that CD. Read once and kept: the URL is cleaned straight after, and in
+  // development React runs this effect twice, which used to make the second run think nobody was coming back and
+  // drop the flying case before the shelf had caught it.
+  const backFrom = useRef(null);
   useEffect(() => {
     setGl(hasWebGL());
-    const n = Number(new URLSearchParams(window.location.search).get("cd"));
+    if (backFrom.current == null) backFrom.current = Number(new URLSearchParams(window.location.search).get("cd")) || 0;
+    const n = backFrom.current;
     if (n >= 1 && n <= cds.length) {
       setSelected(n - 1);
       setReturning(n - 1);

@@ -17,8 +17,6 @@ The turn-in is a video: two short tutorials, or two contrasting shots or scenes.
 
 ## What I did
 
-*To fill in:* which challenge, the two shots, and what changed between them.
+**At home, the light challenge.** I picked a reference still (a face with eyes closed, lit by warm light falling across it) and recreated it in my dorm. The first take, straight out of the camera, was lit by the room's red and purple LEDs. To shape the light, friends held a red sheet and a phone flashlight toward my face. The final shot was graded cool and desaturated to match the reference.
 
-## What it taught me about media or AI
-
-*To fill in.*
+**In class, colored light.** In the studio lighting activity we photographed a classmate under different colored lights: teal and orange, green, magenta and blue, purple, blue, and warm.

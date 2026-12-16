@@ -37,6 +37,10 @@ I built it on November 11 as a new page, `/track/gloves`, in the week 10 class a
 
 **Either hand:** "I love you" (🤟) turns everything off.
 
+## The original and my version
+
+Imogen Heap's Mi.Mu gloves are worn: sensors in the gloves and on her arms read every movement. Mine has no hardware at all, only the laptop camera watching my hands. The improved version (December 7) adds the note column on the right edge of the picture, so I can see which note each height plays and where to move my hand to reach the next one.
+
 ## How it was made
 
 - **`mapping.js` is the file to change:** which gesture does what for each hand, the scale, the voice-shift intervals, the effect ranges, the loop length and the synth's sound. Everything else is machinery.
@@ -46,16 +50,8 @@ I built it on November 11 as a new page, `/track/gloves`, in the week 10 class a
 
 Use headphones with the microphone on, or the speakers feed back into it.
 
-## What to improve
-
-*To fill in:* what felt wrong when I played it, and what to change first.
-
 ## Where it lives
 
 On GitHub as its own app: [annaclara-sh-hub/musical-gloves](https://github.com/annaclara-sh-hub/musical-gloves) (private). To run it: `pnpm install`, then `pnpm dev`, and open http://localhost:3000 in Chrome. The same `gloves/` folder runs on the CD 10 page of this portfolio.
 
 It started as `/track/gloves` in a local copy of the class repo, `~/tdm155ai-week-10/nextjs/app/track/gloves/` with `nextjs/lib/cv/gloves-audio.js`, which is not committed there.
-
-## What it taught me about media or AI
-
-*To fill in.*

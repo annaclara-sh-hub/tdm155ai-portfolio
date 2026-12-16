@@ -111,3 +111,11 @@
 
 .w05-taught { margin-left: clamp(16px, 6vw, 90px); margin-right: clamp(16px, 6vw, 90px); }
 @media (min-width: 1040px) { .w05-taught { margin-left: auto; margin-right: auto; } }
+
+/* the dance GIF on the monitor, and the flying-attempt stills */
+.w05-monitor-gif { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.w05-monitor-screen .w05-rec, .w05-monitor-screen .w05-tc { z-index: 3; }
+.w05-flying { margin-top: 30px; }
+.w05-flying-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+.w05-flying-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; box-shadow: 0 16px 36px #1e2b2644; }
+@media (max-width: 720px) { .w05-flying-row { grid-template-columns: 1fr; } }

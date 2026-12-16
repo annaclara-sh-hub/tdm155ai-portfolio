@@ -13,7 +13,3 @@ order: [name-face-game, collective-effervescence]
 ## What I did
 
 I built [Thayer 3 Faces](name-face-game.md), a game for learning the first names of everyone on my floor from the roster photos. It started as a plan to use the people in my [week 1](../week-1/README.md) archive transcriptions. I also sent one prompt, *collective effervescence*, to twenty image models.
-
-## What it taught me about media or AI
-
-*To fill in.*
