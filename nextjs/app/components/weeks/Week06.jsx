@@ -133,8 +133,8 @@ export default function Week06({ cd, readme, docs, page }) {
         </W06Mode>
 
         <div className="w06-revisions">
-          <div><h3 className="w06-label">Revision · what I added after the first run</h3><Md doc={overview} source={section(overview, "What I added")} /></div>
-          <div><h3 className="w06-label">Division of labor</h3><Md doc={overview} source={section(overview, "Division of labor")} /></div>
+          {section(overview, "What I added") && <div><h3 className="w06-label">Revision · what I added after the first run</h3><Md doc={overview} source={section(overview, "What I added")} /></div>}
+          {section(overview, "Division of labor") && <div><h3 className="w06-label">Division of labor</h3><Md doc={overview} source={section(overview, "Division of labor")} /></div>}
         </div>
         <a className="w06-more" href={overview.href}>Read the overview →</a>
       </section>

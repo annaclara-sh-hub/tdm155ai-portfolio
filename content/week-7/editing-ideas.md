@@ -29,8 +29,3 @@ status: idea
 - A contact sheet of the final cut (one frame every two seconds) for this page.
 - Compress the export for Slack and for the portfolio.
 
-## Decision log template
-
-| Time | Decision | Why | Reference |
-| --- | --- | --- | --- |
-| 0:00 | | | |

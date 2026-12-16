@@ -49,6 +49,7 @@ export default function Week07({ cd, readme, docs, page }) {
 
   const ideaGroups = sections(body(ideas)).list.filter((s) => /^For |^Chores/.test(s.title));
   const logTable = tables(section(ideas, "Decision log template"))[0];
+  const loggedRows = (logTable?.rows || []).filter((r) => r.some((c) => plainText(c || "").trim()));
 
   return (
     <div className="w07-page">
@@ -148,14 +149,13 @@ export default function Week07({ cd, readme, docs, page }) {
             </div>
           ))}
         </div>
-        {logTable && (
+        {loggedRows.length > 0 && (
           <div className="w07-log">
-            <h3 className="w07-label">Decision log · empty template</h3>
-            <p className="w07-log-note">The template from the ideas page. No decisions have been logged in it.</p>
+            <h3 className="w07-label">Decision log</h3>
             <table>
               <thead><tr>{logTable.header.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
               <tbody>
-                {(logTable.rows.length ? logTable.rows : [[]]).map((r, i) => (
+                {loggedRows.map((r, i) => (
                   <tr key={i}>{logTable.header.map((h, j) => <td key={h}>{plainText(r[j] || "") || <span className="w07-blank" aria-label="empty">&nbsp;</span>}</td>)}</tr>
                 ))}
               </tbody>

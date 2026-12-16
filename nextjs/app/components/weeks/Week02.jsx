@@ -78,7 +78,7 @@ export default function Week02({ cd, readme, page }) {
           <Md doc={ce} source={body(ce).split(/\n!\[/)[0]} />
         </div>
         <Gallery images={wall} className="w02-grid" itemClassName="w02-tile" label="Twenty images of collective effervescence" />
-        <Reveal className="w02-noticed"><h3>What I noticed</h3><Md doc={ce} source={section(ce, "What I noticed")} /></Reveal>
+        {section(ce, "What I noticed") && <Reveal className="w02-noticed"><h3>What I noticed</h3><Md doc={ce} source={section(ce, "What I noticed")} /></Reveal>}
       </section>
 
       <section className="w02-menu" aria-labelledby="w02-menu-title">

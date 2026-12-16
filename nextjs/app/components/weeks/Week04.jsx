@@ -174,10 +174,10 @@ export default function Week04({ cd, readme, docs, page }) {
           <h2>Patterns across the board</h2>
           <Md doc={board} source={patterns} />
         </Reveal>
-        <Reveal className="w04-card w04-short" delay={120}>
+        {shortlist && <Reveal className="w04-card w04-short" delay={120}>
           <h2>My shortlist</h2>
           <Md doc={board} source={shortlist} />
-        </Reveal>
+        </Reveal>}
       </section>
 
       <Taught doc={readme} subs={docs} className="w04-taught" />
